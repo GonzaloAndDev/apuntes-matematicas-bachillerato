@@ -19,28 +19,85 @@
   % Carta mide 21.59 cm: estas márgenes dan una caja de texto exacta de 17 cm.
   \geometry{left=2.295cm,right=2.295cm,top=1.45cm,bottom=1.45cm,headheight=15pt,headsep=6mm,footskip=8mm}%
   \newif\ifsubtemaabierto
+  \newif\ifprimerosubtema
   \subtemaabiertofalse
-  % Un subtema completo nunca se parte entre dos páginas. Una minipágina
-  % mantiene unido todo el bloque y, si no cabe, LaTeX lo coloca completo
-  % en la siguiente página.
-  \pretocmd{\section}{\ifsubtemaabierto\end{minipage}\global\subtemaabiertofalse\fi}{}{}%
-  \pretocmd{\subsection}{%
-    \ifsubtemaabierto\end{minipage}\fi
-    \Needspace{12\baselineskip}%
+  \primerosubtematrue
+  \gdef\seccionactual{}
+  \gdef\subseccionactual{}
+  % Separador de corte: es discreto al leer, pero inequívoco al recortar.
+  \newcommand{\lineadecorte}{%
+    \par\smallskip\noindent\makebox[\linewidth][c]{%
+      {\color{lineaSuave}\dotfill}\hspace{2.5mm}%
+      {\color{azul}\sffamily\scriptsize\textsc{corte por subtema}}%
+      \hspace{2.5mm}{\color{lineaSuave}\dotfill}}%
+    \par\smallskip}%
+  % Las subsecciones internas repiten el contexto del módulo padre para que,
+  % una vez recortadas, no queden como fragmentos huérfanos.
+  \newcommand{\franjacontexto}[1]{%
+    \begin{tcolorbox}[enhanced,boxrule=.35pt,arc=.9mm,
+      colback=azulSuave!45,colframe=azulBorde,
+      left=2.1mm,right=2.1mm,top=1mm,bottom=1mm]%
+      {\sffamily\scriptsize\color{azul!90!black}%
+       \textbf{\seccionactual}\ {\color{azulBorde}\textbullet}\ %
+       \textbf{\subseccionactual}\ {\color{azulBorde}\textbullet}\ #1}%
+    \end{tcolorbox}\vspace{.8mm}}%
+  % Cada bloque se conserva entero dentro de una minipágina. La excepción
+  % «Panel de identidades» contiene varias cajas independientes; se permite
+  % que esas cajas completas pasen de página una por una.
+  \let\seccionbase\section
+  \RenewDocumentCommand{\section}{s o m}{%
+    \ifsubtemaabierto\end{minipage}\global\subtemaabiertofalse\fi
+    \IfBooleanTF{#1}{%
+      \IfNoValueTF{#2}{\seccionbase*{#3}}{\seccionbase*[#2]{#3}}%
+    }{%
+      \gdef\seccionactual{#3}\global\primerosubtematrue
+      \IfNoValueTF{#2}{\seccionbase{#3}}{\seccionbase[#2]{#3}}%
+    }%
+  }%
+  \let\subseccionbase\subsection
+\RenewDocumentCommand{\subsection}{s o m}{%
+  \ifsubtemaabierto\end{minipage}\fi
+  \ifprimerosubtema\global\primerosubtemafalse\else\lineadecorte\fi
+  \Needspace{12\baselineskip}%
+  \gdef\subseccionactual{#3}%
+  % Los dos formularios de cálculo son más altos que una hoja. No se encierran
+  % para no perder contenido: sus tablas pueden continuar con encabezado propio.
+  \ifboolexpr{test {\ifstrequal{#3}{Formulario básico de derivadas}} or
+              test {\ifstrequal{#3}{Formulario básico de integrales}}}{%
+    \global\subtemaabiertofalse
+    \IfBooleanTF{#1}{%
+      \IfNoValueTF{#2}{\subseccionbase*{#3}}{\subseccionbase*[#2]{#3}}%
+    }{%
+      \IfNoValueTF{#2}{\subseccionbase{#3}}{\subseccionbase[#2]{#3}}%
+    }%
+  }{%
     \noindent\begin{minipage}{\linewidth}\global\subtemaabiertotrue
-  }{}{}%
-  % Las subsecciones internas también son límites naturales de recorte.
-  % El panel de identidades es la única excepción: contiene varias cajas de
-  % referencia independientes, que pueden pasar completas a la página siguiente
-  % una a una sin recortar ninguna de ellas.
+    \IfBooleanTF{#1}{%
+      \IfNoValueTF{#2}{\subseccionbase*{#3}}{\subseccionbase*[#2]{#3}}%
+    }{%
+      \IfNoValueTF{#2}{\subseccionbase{#3}}{\subseccionbase[#2]{#3}}%
+    }%
+  }%
+}%
   \let\subsubseccionbase\subsubsection
-  \renewcommand{\subsubsection}[1]{%
+  \RenewDocumentCommand{\subsubsection}{s o m}{%
     \ifsubtemaabierto\end{minipage}\fi
-    \ifstrequal{#1}{Panel de identidades}{%
-      \Needspace{7\baselineskip}\subsubseccionbase{#1}\global\subtemaabiertofalse
+    \lineadecorte
+    \ifstrequal{#3}{Panel de identidades}{%
+      \Needspace{7\baselineskip}\franjacontexto{#3}%
+      \IfBooleanTF{#1}{%
+        \IfNoValueTF{#2}{\subsubseccionbase*{#3}}{\subsubseccionbase*[#2]{#3}}%
+      }{%
+        \IfNoValueTF{#2}{\subsubseccionbase{#3}}{\subsubseccionbase[#2]{#3}}%
+      }\global\subtemaabiertofalse
     }{%
       \Needspace{9\baselineskip}\noindent\begin{minipage}{\linewidth}%
-      \global\subtemaabiertotrue\subsubseccionbase{#1}%
+      \global\subtemaabiertotrue\franjacontexto{#3}%
+      \IfBooleanTF{#1}{%
+        \IfNoValueTF{#2}{\subsubseccionbase*{#3}}{\subsubseccionbase*[#2]{#3}}%
+      }{%
+        \IfNoValueTF{#2}{\subsubseccionbase{#3}}{\subsubseccionbase[#2]{#3}}%
+      }%
     }%
   }%
   \AtEndDocument{\ifsubtemaabierto\end{minipage}\fi}%
