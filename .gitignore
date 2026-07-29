@@ -1,0 +1,10 @@
+.DS_Store
+.claude/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.xdv
+tmp/

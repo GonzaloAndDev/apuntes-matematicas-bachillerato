@@ -1,0 +1,1891 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.9cm,top=2.0cm,bottom=1.9cm]{geometry}
+\usepackage[spanish,mexico]{babel}
+\usepackage{amsmath,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Ligatures=TeX]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.90,Ligatures=TeX]
+\setmathfont{texgyrepagella-math.otf}
+\usepackage[table]{xcolor}
+\usepackage{array,booktabs,longtable,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[most]{tcolorbox}
+\usepackage{fontawesome5}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,positioning,decorations.pathreplacing}
+\tikzset{ejes/.style={-{Latex[length=1.5mm]},lineaSuave!85!black}}
+% Estilo común para las gráficas explicativas
+\pgfplotsset{grafica/.style={
+  axis lines=middle,
+  axis line style={-{Latex[length=1.6mm]},lineaSuave!85!black},
+  tick style={lineaSuave!70!black},
+  label style={font=\small},tick label style={font=\footnotesize},
+  x label style={at={(current axis.right of origin)},anchor=west},
+  y label style={at={(current axis.above origin)},anchor=south},
+  every axis plot/.append style={very thick},
+  clip=false}}
+
+% ---------- Paleta ----------
+\definecolor{azul}{HTML}{1F4E79}
+\definecolor{azulSuave}{HTML}{EAF2F8}
+\definecolor{azulBorde}{HTML}{9DBBD6}
+\definecolor{verde}{HTML}{0F766E}
+\definecolor{verdeSuave}{HTML}{E4F2EF}
+\definecolor{ambar}{HTML}{B45309}
+\definecolor{ambarSuave}{HTML}{FCF1E1}
+\definecolor{rojo}{HTML}{9C2F2F}
+\definecolor{tinta}{HTML}{1E293B}
+\definecolor{filaClara}{HTML}{EEF3F9}
+\definecolor{lineaSuave}{HTML}{CBD5E1}
+% Acentos para el panel de identidades
+\definecolor{oro}{HTML}{92700A}
+\definecolor{morado}{HTML}{5B4B9E}
+\definecolor{violeta}{HTML}{7C3AED}
+\definecolor{cafe}{HTML}{8A5A2B}
+
+\hypersetup{colorlinks=true,linkcolor=azul,urlcolor=azul,pdftitle={Guía de consulta matemática},pdfauthor={LFM. Gonzalo Andrade Estrella}}
+\author{LFM. Gonzalo Andrade Estrella}
+\newcommand{\autorcuadernillo}{LFM. Gonzalo Andrade Estrella}
+
+% ---------- Encabezado y pie ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\footnotesize\color{azul!85!black}Guía de consulta matemática}
+\rhead{\sffamily\footnotesize\color{azul!85!black}Bachillerato}
+\cfoot{\sffamily\small\color{tinta}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{{\color{lineaSuave}\hrule height \headrulewidth}}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{nosep,leftmargin=1.4em,label=\textcolor{azul}{\small\textbullet}}
+\setlist[enumerate]{nosep,leftmargin=1.7em,font=\color{azul}\bfseries}
+
+% ---------- Títulos ----------
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{azul}}{\thesection\hspace{0.5em}}{0em}{}[\vspace{2pt}{\color{azulBorde}\titlerule[1.1pt]}]
+\titleformat{\subsection}{\sffamily\large\bfseries\color{azul!95!black}}{\thesubsection\hspace{0.45em}}{0em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{tinta}}{}{0em}{}
+\titlespacing*{\section}{0pt}{2.6ex}{1.4ex}
+\titlespacing*{\subsection}{0pt}{2.1ex}{0.8ex}
+\titlespacing*{\subsubsection}{0pt}{1.5ex}{0.5ex}
+
+% ---------- Cajas didácticas ----------
+\newtcolorbox{idea}[1]{enhanced,breakable,colback=verdeSuave,colframe=verde,
+  boxrule=0.7pt,arc=1.6mm,left=3mm,right=3mm,top=2mm,bottom=2.4mm,
+  colbacktitle=verde,coltitle=white,fonttitle=\sffamily\bfseries\small,
+  title={\faLightbulb\hspace{6pt}#1}}
+\newtcolorbox{clave}[1]{enhanced,breakable,colback=azulSuave,colframe=azul,
+  boxrule=0.7pt,arc=1.6mm,left=3mm,right=3mm,top=2mm,bottom=2.4mm,
+  colbacktitle=azul,coltitle=white,fonttitle=\sffamily\bfseries\small,
+  title={\faCompass\hspace{6pt}#1}}
+\newtcolorbox{definicionbox}[1]{enhanced,breakable,colback=azulSuave,colframe=azul,
+  boxrule=0.7pt,arc=1.6mm,left=3mm,right=3mm,top=2mm,bottom=2.4mm,
+  colbacktitle=azul,coltitle=white,fonttitle=\sffamily\bfseries\small,
+  title={\faBookOpen\hspace{6pt}#1}}
+\newcommand{\definicion}[2][Definición]{\begin{definicionbox}{#1}#2\end{definicionbox}}
+\newtcolorbox{notabox}{enhanced,breakable,colback=ambarSuave,colframe=ambar,
+  boxrule=0.7pt,arc=1.6mm,left=3mm,right=3mm,top=2mm,bottom=2.4mm,
+  colbacktitle=ambar,coltitle=white,fonttitle=\sffamily\bfseries\small,
+  title={\faExclamationTriangle\hspace{6pt}Atención}}
+\newcommand{\nota}[1]{\begin{notabox}#1\end{notabox}}
+\newtcolorbox{marco}{enhanced,colback=azulSuave,colframe=azul!70!black,
+  boxrule=0.7pt,arc=1.6mm,left=3.4mm,right=3.4mm,top=2.6mm,bottom=2.6mm}
+\newtcolorbox{pulso}{enhanced,breakable,colback=white,colframe=verde!65!black,
+  boxrule=.55pt,arc=1.2mm,left=2.4mm,right=2.4mm,top=1.3mm,bottom=1.4mm,
+  borderline west={2.2pt}{0pt}{verde}}
+\newcommand{\base}{\tcbox[on line,colback=verdeSuave,colframe=verde!70!black,boxrule=.45pt,arc=1mm,left=1.3mm,right=1.3mm,top=.35mm,bottom=.35mm]{\sffamily\scriptsize\bfseries BASE}}
+\newcommand{\ampliacion}{\tcbox[on line,colback=ambarSuave,colframe=ambar!80!black,boxrule=.45pt,arc=1mm,left=1.3mm,right=1.3mm,top=.35mm,bottom=.35mm]{\sffamily\scriptsize\bfseries AMPLIACIÓN}}
+\newcommand{\condicion}[1]{\textcolor{ambar}{\faExclamationCircle}\,\textit{#1}}
+\newcommand{\microcheck}[1]{\begin{pulso}\textcolor{verde}{\faStopwatch}\ \textbf{Pausa de 10 segundos.} #1\end{pulso}}
+\newcommand{\panelid}[3]{\begin{tcolorbox}[enhanced,boxrule=0.8pt,arc=1.2mm,
+  left=2mm,right=2mm,top=1.2mm,bottom=1.6mm,
+  colframe=#1!60,colback=#1!7,colbacktitle=#1!7,coltitle=#1,
+  halign=center,fonttitle=\sffamily\bfseries\small,halign title=center,title={#2}]#3\end{tcolorbox}}
+
+% ---------- Ayudas para tablas ----------
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\thd}[1]{\textcolor{white}{\sffamily\bfseries #1}}
+\newcommand{\rowhead}{\rowcolor{azul}}
+\newcommand{\zebra}{\rowcolors{2}{white}{filaClara}}
+\arrayrulecolor{lineaSuave}
+\renewcommand{\arraystretch}{1.5}
+% Para tablas con mucha fórmula (fracciones): más aire entre renglones.
+\newcommand{\rowsholgados}{\renewcommand{\arraystretch}{1.95}}
+\linespread{1.05}
+
+% ---------- Conjuntos ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{20mm}
+{\color{azulBorde}\rule{.82\linewidth}{1.4pt}}\par\vspace{10mm}
+{\sffamily\Large\color{azul!85!black} GUÍA DE CONSULTA\par}
+\vspace{3mm}
+{\fontsize{46}{50}\selectfont\bfseries\color{azul} Matemáticas\par}
+\vspace{9mm}
+{\sffamily\large\color{tinta} Aritmética \;\textbullet\; Álgebra \;\textbullet\; Trigonometría \;\textbullet\; Geometría analítica \;\textbullet\; Cálculo\par}
+\vspace{16mm}
+
+% Contenido de un vistazo
+\begin{tcolorbox}[enhanced,width=.9\linewidth,colback=white,colframe=azulBorde,
+  boxrule=0.7pt,arc=2mm,left=6mm,right=6mm,top=4mm,bottom=4mm]
+\sffamily\centering\small\color{tinta}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}X@{}}
+{\color{azul}\faCalculator} & \textbf{Aritmética} — conjuntos, signos, divisibilidad, exponentes.\\
+{\color{azul}\faSuperscript} & \textbf{Álgebra} — factorización, ecuaciones, funciones, desigualdades.\\
+{\color{azul}\faDrawPolygon} & \textbf{Trigonometría} — razones, círculo unitario, identidades.\\
+{\color{azul}\faVectorSquare} & \textbf{Geometría analítica} — recta y cónicas.\\
+{\color{azul}\faInfinity} & \textbf{Cálculo} — derivadas e integrales básicas.\\
+\end{tabularx}
+\end{tcolorbox}
+
+\vspace{9mm}
+\begin{marco}\centering
+\textbf{Nivel:} bachillerato técnico, vocacional y preparación académica.\\[1mm]
+Definiciones precisas, tablas de consulta y procedimientos cortos para estudiar,
+nunca para sustituir la práctica deliberada.
+\end{marco}
+\vfill
+{\sffamily\small\color{tinta} Edición de estudio \;\textbullet\; Fórmulas en contexto \;\textbullet\; Notación consistente}\par
+\vspace{4mm}
+{\sffamily\small\color{tinta} Autor: \autorcuadernillo}\par
+\vspace{10mm}
+{\color{azulBorde}\rule{.82\linewidth}{1.4pt}}\par
+\end{titlepage}
+
+\section*{Cómo usar esta guía}
+\addcontentsline{toc}{section}{Cómo usar esta guía}
+
+Cada tipo de bloque cumple una función distinta. Aprende a distinguirlos de un vistazo:
+
+\vspace{2mm}
+{\zebra
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.0cm} Y@{}}
+\rowhead \thd{Bloque} & \thd{Cómo aprovecharlo}\\
+\textcolor{azul}{Definición} & Identifica qué objeto matemático se describe y sus condiciones.\\
+\textcolor{azul}{Tabla} & Compara fórmulas o casos; lee también las restricciones en letra pequeña.\\
+\textcolor{azul}{Procedimiento} & Sigue el orden sin saltar pasos. Sirve para resolver, no para memorizar mecánicamente.\\
+\textcolor{ambar}{Atención} & Evita errores recurrentes de signos, dominio, división entre cero o unidades.\\
+\textcolor{verde}{Idea} & Regla mnemotécnica o imagen cotidiana para \emph{entender}, no para sustituir la definición.\\
+\base & Imprescindible: conviene dominarlo antes de avanzar al siguiente bloque.\\
+\ampliacion & Consulta técnica: úsalo para profundizar o preparar examen, después de dominar la base.\\
+\end{tabularx}}
+
+\vspace{4mm}
+\definicion[Qué es y qué no es esta guía]{\textbf{No son unos apuntes completos de matemáticas.} Su único propósito es ahorrar la parte repetitiva de \emph{copiar teoría}: dejar a la mano definiciones, fórmulas y procedimientos que muchas veces ni se vuelven a escribir. No pretenden ser exhaustivos ni sustituir un libro, una clase o al profesor.\\[3pt]
+Piénsalos como un \textbf{esqueleto} que tú completas: conviene \emph{ampliarlos, anotarlos y extenderlos}, y sobre todo acompañarlos de \textbf{muchos ejemplos y ejercicios}, porque son ellos los que hacen que la teoría se entienda y se fije. En matemáticas la \textbf{práctica es tan importante como la teoría —o más—:} nadie aprende a resolver solo leyendo. Usa esta guía como referencia rápida y haz el trabajo real en tu libreta.}
+
+\begingroup
+\small
+\titleformat{\section}{\sffamily\Large\bfseries\color{azul}}{}{0em}{}[\vspace{1mm}{\color{azulBorde}\titlerule[1pt]}]
+\hypersetup{linkcolor=tinta}
+\tableofcontents
+\endgroup
+\newpage
+
+%========================
+\section{Aritmética}
+
+\subsection{Conjuntos numéricos y representación}
+
+{\zebra
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{2.5cm}Y Y@{}}
+\rowhead \thd{Conjunto} & \thd{Descripción} & \thd{Ejemplos}\\
+$\N$ & Naturales; según el convenio puede incluir al $0$. & $0,1,2,\ldots$\\
+$\Z$ & Enteros: negativos, cero y positivos. & $-4,0,17$\\
+$\Q$ & Racionales: cocientes $p/q$, con $p,q\in\Z$, $q\ne0$. & $-\frac34,\; 0.125,\; 0.\overline{3}$\\
+$\R\setminus\Q$ & Irracionales: decimales infinitos no periódicos. & $\sqrt2,\pi$\\
+$\R$ & Reales: todos los puntos de la recta numérica. & $\Q\cup(\R\setminus\Q)$\\
+\bottomrule
+\end{tabularx}}
+
+La recta numérica ordena los reales: si $a<b$, entonces $a$ queda a la izquierda de $b$. Un intervalo puede ser abierto $(a,b)$, cerrado $[a,b]$ o semiabierto; los paréntesis excluyen el extremo y los corchetes lo incluyen.
+
+\subsection{Números positivos, negativos y cero}
+
+\base\quad Los signos y el valor absoluto son la base para operar con enteros, álgebra y desigualdades.
+
+\begin{itemize}
+\item Un número es \textbf{positivo} si es mayor que cero: $a>0$.
+\item Un número es \textbf{negativo} si es menor que cero: $a<0$.
+\item El cero no es positivo ni negativo.
+\item El \textbf{opuesto} o inverso aditivo de $a$ es $-a$, pues $a+(-a)=0$.
+\item El \textbf{valor absoluto} de $a$ es su distancia al cero:
+\[
+|a|=\begin{cases}a,&a\ge 0,\\-a,&a<0.\end{cases}
+\]
+\end{itemize}
+
+\begin{idea}{Idea cotidiana}
+Piensa en una cuenta: lo \textbf{positivo} puede ser lo que tienes, lo que te devuelven, lo que ganas o lo que alcanza para pagar. Lo \textbf{negativo} es lo que debes, pagas, pierdes o te quitan. El $0$ significa ``ni sobra ni falta''. Esta imagen sirve para entender; en matemáticas el signo también describe dirección, posición o cambio.
+\end{idea}
+
+\subsubsection{Reglas de signos}
+
+\begin{center}
+{\zebra
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}Y Y@{}}
+\rowhead \thd{Operación} & \thd{Signos iguales} & \thd{Signos distintos}\\
+Suma & se suman magnitudes y se conserva el signo & se restan magnitudes y se conserva el signo del mayor valor absoluto\\
+Multiplicación y división & resultado positivo & resultado negativo\\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+\nota{Restar un número equivale a sumar su opuesto: $a-b=a+(-b)$.}
+
+\begin{idea}{Suma y resta: ``manda el mayor''}
+Si los signos son iguales, junta las cantidades y conserva ese signo: $(-4)+(-3)=-7$. Si son distintos, compara distancias al cero, réstalas y conserva el signo de la mayor: $(-9)+5=-4$. Restar se traduce primero a sumar el opuesto: $7-10=7+(-10)=-3$.
+\end{idea}
+
+\begin{idea}{Multiplicación y división: ``igual da +; diferente da -''}
+Una forma de recordarlo es que dos cambios de sentido se cancelan: ``quitar una deuda'' mejora la cuenta, por eso $(-)\cdot(-)=+$. En cambio, un solo cambio de sentido mantiene el resultado negativo.\\[-1mm]
+\begin{center}\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{14pt}%
+\arrayrulecolor{azul!35}%
+\begin{tabular}{|c|c|c|}
+\rowcolor{azul}\thd{$\times\ \div$} & \thd{$+$} & \thd{$-$}\\ \hline
+\rowcolor{white}$\mathbf{+}$ & \textcolor{verde}{$\mathbf{+}$} & \textcolor{rojo}{$\mathbf{-}$}\\ \hline
+\rowcolor{white}$\mathbf{-}$ & \textcolor{rojo}{$\mathbf{-}$} & \textcolor{verde}{$\mathbf{+}$}\\ \hline
+\end{tabular}\end{center}
+\end{idea}
+
+\microcheck{Sin hacer toda la cuenta, ¿qué signo tendrá $(-7)(-2)(-5)$? ¿Y cuál será el de $4-11$?}
+
+\subsection{Propiedades de campo de los números reales}
+
+Para $a,b,c\in\R$:
+
+{\zebra
+\begin{longtable}{@{}L{3.1cm}L{5.6cm}L{6.0cm}@{}}
+\rowhead \thd{Propiedad} & \thd{Suma} & \thd{Multiplicación}\\
+\endhead
+Cerradura & $a+b\in\R$ & $ab\in\R$\\
+Conmutativa & $a+b=b+a$ & $ab=ba$\\
+Asociativa & $(a+b)+c=a+(b+c)$ & $(ab)c=a(bc)$\\
+Elemento neutro & $a+0=a$ & $a\cdot1=a$\\
+Inverso & $a+(-a)=0$ & $a\cdot\frac1a=1$, si $a\ne0$\\
+Distributiva & \multicolumn{2}{c@{}}{$a(b+c)=ab+ac$ \quad y \quad $a(b-c)=ab-ac$}\\
+Producto por cero & \multicolumn{2}{c@{}}{$a\cdot0=0$}\\
+Cancelación & $a+c=b+c\Rightarrow a=b$ & $ac=bc$ y $c\ne0\Rightarrow a=b$\\
+\bottomrule
+\end{longtable}}
+
+\nota{No existe división entre cero. La expresión $a/0$ no está definida.}
+
+\subsection{Divisores, múltiplos, primos y compuestos}
+
+\begin{itemize}
+\item $d$ es \textbf{divisor} de $n$ si existe un entero $k$ tal que $n=dk$; se escribe $d\mid n$.
+\item $m$ es \textbf{múltiplo} de $n$ si $m=nk$ para algún $k\in\Z$.
+\item Un número natural mayor que 1 es \textbf{primo} si tiene exactamente dos divisores positivos: 1 y él mismo.
+\item Un número natural mayor que 1 es \textbf{compuesto} si posee más de dos divisores positivos.
+\item El número 1 no es primo ni compuesto.
+\end{itemize}
+
+\subsubsection{Criterios frecuentes de divisibilidad}
+
+\begin{center}
+{\zebra
+\begin{tabularx}{\linewidth}{@{}c Y@{}}
+\rowhead \thd{Divisor} & \thd{Criterio}\\
+2 & La última cifra es par.\\
+3 & La suma de cifras es múltiplo de 3.\\
+4 & Las dos últimas cifras forman un múltiplo de 4.\\
+5 & Termina en 0 o 5.\\
+6 & Es divisible entre 2 y entre 3.\\
+8 & Las tres últimas cifras forman un múltiplo de 8.\\
+9 & La suma de cifras es múltiplo de 9.\\
+10 & Termina en 0.\\
+11 & La diferencia entre las sumas alternadas de cifras es múltiplo de 11, incluido 0.\\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+\subsection{Descomposición en factores primos, MCD y mcm}
+
+\base\quad Úsalo antes de simplificar fracciones, resolver problemas de reparto o sincronizar ciclos.
+
+\definicion{El \textbf{teorema fundamental de la aritmética} afirma que todo entero $n>1$ puede escribirse de manera única, salvo el orden, como producto de números primos.}
+
+Si
+\[
+a=p_1^{\alpha_1}p_2^{\alpha_2}\cdots p_r^{\alpha_r},\qquad
+b=p_1^{\beta_1}p_2^{\beta_2}\cdots p_r^{\beta_r},
+\]
+entonces:
+\[
+\operatorname{MCD}(a,b)=\prod_{i=1}^{r}p_i^{\min(\alpha_i,\beta_i)},
+\qquad
+\operatorname{mcm}(a,b)=\prod_{i=1}^{r}p_i^{\max(\alpha_i,\beta_i)}.
+\]
+
+Para $a,b>0$:
+\[
+\operatorname{MCD}(a,b)\operatorname{mcm}(a,b)=ab.
+\]
+
+\begin{clave}{Ruta rápida}
+Para hallar MCD y mcm por descomposición: (1) factoriza cada número en primos; (2) para el \textbf{MCD}, toma solo los primos comunes con el exponente menor; (3) para el \textbf{mcm}, toma todos los primos que aparezcan con el exponente mayor. Si los números son coprimos, su MCD es $1$.
+\end{clave}
+
+\begin{idea}{La tablita de primos}
+Divide entre el primo más pequeño que sí funcione y repite hasta llegar a $1$. No necesitas que todos los primos dividan desde el inicio; si $2$ ya no funciona, prueba $3$, luego $5$, $7$, etc.
+\[
+\begin{array}{r|l}18&2\\9&3\\3&3\\1&\end{array}
+\qquad\Longrightarrow\qquad 18=2\cdot3\cdot3=2\cdot3^2.
+\]
+\textbf{MCD y mcm con la misma idea.} Escribe cada número como producto de primos. Para el MCD conserva solo los ``ingredientes compartidos'' en la menor cantidad; para el mcm reúne todos los ingredientes que hacen falta, en la mayor cantidad. Por ejemplo, $18=2\cdot3^2$ y $24=2^3\cdot3$: $\operatorname{MCD}=2\cdot3=6$ y $\operatorname{mcm}=2^3\cdot3^2=72$.
+\end{idea}
+
+\microcheck{¿Qué primo probarías después de que $2$ ya no divida a un número? Para $12=2^2\cdot3$ y $18=2\cdot3^2$, ¿cuál exponente usarías para el MCD?}
+
+\subsection{Proporcionalidad directa, inversa y porcentaje}
+
+\base\quad Este módulo conecta operaciones con problemas de precios, escalas, rapidez, repartos y descuentos.
+
+Dos magnitudes son \textbf{directamente proporcionales} si al multiplicar una por un factor, la otra se multiplica por el mismo factor:
+\[
+y=kx,\qquad \frac{y}{x}=k\quad(x\ne0).
+\]
+Ejemplos: costo y número de artículos a precio fijo; distancia y tiempo a velocidad constante. Para una regla de tres directa, las razones correspondientes son iguales:
+\[
+\frac{y_1}{x_1}=\frac{y_2}{x_2}.
+\]
+
+Dos magnitudes son \textbf{inversamente proporcionales} si al multiplicar una por un factor, la otra se divide entre ese factor:
+\[
+y=\frac{k}{x},\qquad xy=k\quad(x\ne0).
+\]
+Ejemplos: número de trabajadores y tiempo para la misma tarea, o velocidad y tiempo para una distancia fija. En una regla de tres inversa se conserva el \textbf{producto}, no el cociente.
+
+\begin{idea}{Pregunta que evita confundirlas}
+Di en voz alta qué ocurre si una cantidad se duplica. Si la otra también se duplica, es \textbf{directa}; si se reduce a la mitad, es \textbf{inversa}. No elijas la regla por las palabras del problema: elige por la relación entre las magnitudes.
+\end{idea}
+
+Un \textbf{porcentaje} es una fracción de cada $100$:
+\[
+p\%=\frac{p}{100},\qquad \text{$p\%$ de $N$}=\frac{p}{100}N.
+\]
+Para aumentar o disminuir una cantidad $N$ en $p\%$, usa directamente el \textbf{factor multiplicativo}:
+\[
+\text{aumento: }N\left(1+\frac p{100}\right),\qquad
+\text{descuento: }N\left(1-\frac p{100}\right).
+\]
+Dos cambios sucesivos se multiplican; por ejemplo, subir $10\%$ y después bajar $10\%$ da $N(1.10)(0.90)=0.99N$, no vuelve a $N$.
+
+\microcheck{Si el número de obreros para la misma obra se duplica, ¿el tiempo se duplica o se reduce? ¿Cuál es el factor final de un descuento de $25\%$?}
+
+\subsection{Leyes de exponentes}
+
+Para bases y exponentes donde las expresiones estén definidas:
+
+\begin{center}
+{\zebra
+\begin{tabularx}{\linewidth}{@{}Y Y@{}}
+\rowhead \thd{Ley} & \thd{Expresión}\\
+Producto de potencias de igual base & $a^m a^n=a^{m+n}$\\
+Cociente de potencias de igual base & $\dfrac{a^m}{a^n}=a^{m-n}$, $a\ne0$\\
+Potencia de una potencia & $(a^m)^n=a^{mn}$\\
+Potencia de un producto & $(ab)^n=a^n b^n$\\
+Potencia de un cociente & $\left(\dfrac ab\right)^n=\dfrac{a^n}{b^n}$, $b\ne0$\\
+Exponente cero & $a^0=1$, $a\ne0$\\
+Exponente negativo & $a^{-n}=\dfrac1{a^n}$, $a\ne0$\\
+Exponente fraccionario & $a^{m/n}=\sqrt[n]{a^m}$; si $n$ es par, en $\R$ se requiere $a\ge0$\\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+\nota{$(-a)^2=a^2$, pero $-a^2=-(a^2)$. Los paréntesis determinan qué cantidad recibe el exponente.}
+
+\begin{idea}{Mnemotecnia de exponentes}
+Al \emph{multiplicar} potencias de la misma base, los exponentes se \emph{suman}; al \emph{dividir}, se \emph{restan}; una potencia ``por fuera'' \emph{multiplica} al exponente de adentro. No inventes reglas para sumas: $x^2+x^3$ no es $x^5$.
+\end{idea}
+
+\microcheck{¿Cuál regla aplica a $x^3\cdot x^4$? ¿Cuál a $(x^3)^4$? ¿Por qué no se puede simplificar $x^3+x^4$ con una ley de exponentes?}
+
+\subsection{Radicales}
+
+\base\quad Un radical es otra cara de una potencia: la raíz $n$-ésima invierte la potencia $n$-ésima.
+
+En $\sqrt[n]{a}$, $n$ es el \textbf{índice} y $a$ el \textbf{radicando}. Cuando el radical está definido en los reales, puede escribirse como potencia de exponente fraccionario:
+\[
+\sqrt[n]{a}=a^{1/n}.
+\]
+
+\begin{center}
+{\zebra
+\begin{tabularx}{\linewidth}{@{}Y Y@{}}
+\rowhead \thd{Regla} & \thd{Expresión}\\
+Raíz de un producto & $\sqrt[n]{ab}=\sqrt[n]{a}\,\sqrt[n]{b}$, cuando existen en $\R$\\
+Raíz de un cociente & $\sqrt[n]{\dfrac{a}{b}}=\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}$, $b\ne0$ y cuando existen\\
+Como exponente fraccionario & $\sqrt[n]{a^m}=a^{m/n}$ si $a\ge0$ cuando $n$ es par\\
+Radical de un radical & $\sqrt[m]{\sqrt[n]{a}}=\sqrt[mn]{a}$, cuando existen en $\R$\\
+Raíz y potencia & $\left(\sqrt[n]{a}\right)^n=a$;\quad $\sqrt[n]{a^n}=a$ si $n$ impar\\
+Raíz par de potencia par & $\sqrt[n]{a^n}=|a|$ si $n$ es par\\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+Para \textbf{simplificar}, saca del radical los factores elevados al índice; para \textbf{racionalizar}, multiplica arriba y abajo por lo que borra la raíz del denominador:
+\[
+\sqrt{50}=\sqrt{25\cdot2}=5\sqrt2,\qquad
+\frac{1}{\sqrt3}=\frac{\sqrt3}{3},\qquad
+\frac{1}{\sqrt5-\sqrt2}=\frac{\sqrt5+\sqrt2}{3}.
+\]
+
+\nota{\condicion{con índice par, el radicando debe ser $\ge0$ en los reales} (no existe $\sqrt{-4}$ en $\R$); con índice impar sí se admite negativo: $\sqrt[3]{-8}=-2$. La raíz par principal es no negativa: $\sqrt{x^2}=|x|$, no siempre $x$. Además $\sqrt{a+b}\ne\sqrt a+\sqrt b$.}
+
+\begin{clave}{$\sqrt{\phantom{x}}$ y $\pm\sqrt{\phantom{x}}$ no son lo mismo}
+El símbolo $\sqrt{a}$ representa la \textbf{raíz principal}: un único número no negativo. Por eso $\sqrt{9}=3$, \textbf{no} $\pm3$. En cambio, $\pm\sqrt{a}$ no es una raíz distinta: es una abreviatura para escribir \textbf{dos posibilidades}, $+\sqrt{a}$ y $-\sqrt{a}$.\\[2pt]
+El signo $\pm$ aparece al \textbf{resolver una ecuación} como $u^2=a$, porque tanto $\sqrt a$ como $-\sqrt a$ dan el mismo cuadrado:
+\[
+x^2=9\quad\Longrightarrow\quad x=\pm\sqrt9=\pm3.
+\]
+En cambio, al \textbf{evaluar o simplificar} un radical no se agrega $\pm$:
+\[
+\sqrt9=3,\qquad \sqrt{x^2}=|x|.
+\]
+Esta distinción es necesaria al despejar cuadrados, resolver ecuaciones cuadráticas y usar la fórmula general; evita perder la solución negativa o inventar dos valores cuando la raíz ya es un valor único.
+\end{clave}
+
+\begin{idea}{Convierte a potencias y aplica exponentes}
+Casi todo con radicales se vuelve sencillo si escribes $\sqrt[n]{a}=a^{1/n}$ y usas las leyes de exponentes. Solo se \emph{suman} radicales \textbf{semejantes} (mismo índice y mismo radicando): $2\sqrt3+5\sqrt3=7\sqrt3$, pero $\sqrt2+\sqrt3$ ya no se simplifica.
+\end{idea}
+
+\microcheck{¿Cuánto vale $\sqrt[3]{-27}$? ¿Cómo simplificas $\sqrt{72}$? ¿Por qué $\sqrt9$ no es $\pm3$, pero las soluciones de $x^2=9$ sí son $\pm3$?}
+
+\subsection{Logaritmos}
+
+\base\quad Base para resolver ecuaciones con la incógnita en el exponente, y prerrequisito de $\ln$ y $a^x$ en cálculo.
+
+Un \textbf{logaritmo es un exponente}: $\log_b a$ es el exponente al que hay que elevar la base $b$ para obtener $a$.
+\[
+\log_b a=c \iff b^{c}=a,\qquad (b>0,\ b\ne1,\ a>0).
+\]
+Dos tienen nombre propio: $\log_{10}$ se escribe $\log$ (decimal) y $\log_e$ se escribe $\ln$ (natural, con $e\approx2.718$).
+
+\begin{center}
+{\zebra
+\begin{tabularx}{\linewidth}{@{}Y Y@{}}
+\rowhead \thd{Ley} & \thd{Expresión}\\
+Logaritmo de un producto & $\log_b(xy)=\log_b x+\log_b y$\\
+Logaritmo de un cociente & $\log_b\dfrac{x}{y}=\log_b x-\log_b y$\\
+Logaritmo de una potencia & $\log_b(x^{n})=n\,\log_b x$\\
+Logaritmo de la base y de $1$ & $\log_b b=1$,\quad $\log_b 1=0$\\
+Inversa de la exponencial & $b^{\log_b x}=x$,\quad $\log_b(b^{x})=x$\\
+Cambio de base & $\log_b a=\dfrac{\log a}{\log b}=\dfrac{\ln a}{\ln b}$\\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+\nota{\condicion{el argumento de un logaritmo debe ser positivo: $\log_b a$ existe solo si $a>0$.} La base cumple $b>0$ y $b\ne1$. No existe una ``ley del logaritmo de una suma'': $\log_b(x+y)\ne\log_b x+\log_b y$.}
+
+\begin{idea}{Un logaritmo deshace una potencia}
+Exponenciar y ``logaritmar'' son operaciones \textbf{inversas}, así que se cancelan: $b^{\log_b x}=x$. La regla estrella es que el logaritmo \emph{convierte productos en sumas} y \emph{baja el exponente al frente}. Ejemplo: $\log_2 8=3$ porque $2^3=8$; y $\log(x^3)=3\log x$.
+\end{idea}
+
+\microcheck{¿Cuánto valen $\log_2 16$ y $\log_{10}1$? ¿Cómo reescribes $\ln(5x)$ como una suma?}
+
+\subsection{Jerarquía de operaciones y signos de agrupación}
+
+Orden convencional:
+\begin{enumerate}
+\item Resolver signos de agrupación desde los más internos: $(\ )$, $[\ ]$, $\{\ \}$, barras de fracción y radicales.
+\item Calcular potencias y raíces.
+\item Efectuar multiplicaciones y divisiones de izquierda a derecha.
+\item Efectuar sumas y restas de izquierda a derecha.
+\end{enumerate}
+
+Una barra de fracción agrupa todo el numerador y todo el denominador. Al retirar paréntesis:
+\[
++(a+b)=a+b,\qquad -(a+b)=-a-b,
+\]
+\[
+-(a-b)=-a+b.
+\]
+
+\begin{idea}{Orden útil: encierra, eleva, multiplica, suma}
+Primero resuelve lo que está ``encerrado''; después potencias y raíces; luego multiplicaciones/divisiones de izquierda a derecha; al final sumas/restas de izquierda a derecha. Una fracción funciona como paréntesis grande: no canceles ni operes solo una parte del numerador.
+\end{idea}
+
+%========================
+\section{Álgebra}
+
+\subsection{Término algebraico}
+
+\definicion{Un \textbf{término algebraico} es un producto de números y variables elevadas a exponentes. Por ejemplo, $-4x^2y^3$.}
+
+En $-4x^2y^3$:
+\begin{itemize}
+\item $-4$ es el \textbf{coeficiente}.
+\item $x^2y^3$ es la \textbf{parte literal}.
+\item El grado respecto de $x$ es 2; respecto de $y$, 3.
+\item El grado total es $2+3=5$.
+\end{itemize}
+
+\subsection{Términos semejantes y reducción}
+
+Dos términos son \textbf{semejantes} cuando tienen exactamente la misma parte literal, incluidos los exponentes. Solo sus coeficientes pueden diferir.
+
+\[
+ax^m y^n+bx^m y^n=(a+b)x^m y^n.
+\]
+
+La \textbf{reducción}, \textbf{reunión} o \textbf{suma de términos semejantes} consiste en sumar o restar únicamente sus coeficientes.
+
+\begin{idea}{Antes de juntar, revisa la ``etiqueta''}
+Los términos semejantes son como objetos con la misma etiqueta literal: $3x^2y$ y $-5x^2y$ sí se juntan; $3x^2$ y $3x$ no, porque el exponente cambió. Puedes sumar $3$ manzanas con $5$ manzanas, no con $5$ peras.
+\end{idea}
+
+\subsection{Monomios y polinomios}
+
+\begin{itemize}
+\item \textbf{Monomio}: expresión de un solo término, con exponentes enteros no negativos en sus variables.
+\item \textbf{Binomio}: polinomio de dos términos.
+\item \textbf{Trinomio}: polinomio de tres términos.
+\item \textbf{Polinomio}: suma finita de monomios.
+\end{itemize}
+
+Un polinomio en $x$ tiene la forma
+\[
+P(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\qquad a_n\ne0.
+\]
+Su grado es $n$, el mayor exponente con coeficiente distinto de cero.
+
+{\zebra
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.5cm}Y@{}}
+\rowhead \thd{Operación} & \thd{Regla de lectura}\\
+Suma y resta & Ordenar por la misma variable y reunir solo términos semejantes.\\
+Producto & Aplicar la distributiva: cada término del primer factor multiplica a cada término del segundo.\\
+División entre monomio & Dividir coeficientes y restar exponentes de bases iguales, siempre que el divisor no sea cero.\\
+Evaluación & Sustituir cada variable con paréntesis: $P(-2)$ no es lo mismo que cambiar signos ``de memoria''.\\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Ecuaciones y despeje}
+
+Una \textbf{ecuación} es una igualdad que contiene una o más incógnitas. Resolverla significa hallar todos los valores que hacen verdadera la igualdad. Se preserva la equivalencia al realizar la misma operación válida en ambos miembros.
+
+\[
+a=b\Rightarrow a+c=b+c,\qquad a=b\Rightarrow ac=bc.
+\]
+Para dividir entre una expresión debe comprobarse que no sea cero.
+
+\begin{idea}{La balanza}
+Una ecuación se comporta como una balanza: lo que haces a un lado debes hacerlo al otro para conservar el equilibrio. Despejar no significa ``pasar cambiando signo''; significa aplicar la operación inversa en ambos miembros. Al final, sustituye la respuesta: es la forma más rápida de detectar un error.
+\end{idea}
+
+\subsection{Sistemas de ecuaciones lineales (2×2)}
+
+Un sistema reúne dos ecuaciones lineales con dos incógnitas; \textbf{resolverlo} es hallar el par $(x,y)$ que cumple \emph{las dos a la vez}. En la gráfica, es el \textbf{punto donde se cruzan} las rectas.
+
+\begin{minipage}{0.60\linewidth}
+{\zebra
+\begin{tabularx}{\linewidth}{@{}L{2.7cm} Y@{}}
+\rowhead \thd{Método} & \thd{En qué consiste}\\
+Sustitución & despeja una incógnita en una ecuación y reemplázala en la otra\\
+Igualación & despeja la \emph{misma} incógnita en ambas e iguala las expresiones\\
+Reducción & suma o resta las ecuaciones (multiplicadas si hace falta) para cancelar una incógnita\\
+\end{tabularx}}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.6,>=Latex,font=\footnotesize]
+\draw[ejes](-0.6,0)--(4.3,0)node[right]{$x$};
+\draw[ejes](0,-1.5)--(0,4.3)node[above]{$y$};
+\draw[azul,very thick,domain=0.45:3.1]plot(\x,{5-2*\x});
+\draw[rojo,very thick,domain=0:4]plot(\x,{\x-1});
+\fill(2,1)circle(1.7pt);
+\node[anchor=south west]at(2.05,1.05){$(2,1)$};
+\node[azul,anchor=east]at(1.15,3.1){$2x{+}y{=}5$};
+\node[rojo,anchor=west]at(3.0,2.4){$x{-}y{=}1$};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Cuántas soluciones tiene} (mira las pendientes):
+
+\begin{center}\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{9pt}
+\begin{tabular}{lll}
+\rowcolor{azul}\thd{Las rectas\ldots} & \thd{Soluciones} & \thd{Sistema}\\
+\rowcolor{filaClara}se cruzan (pendientes distintas) & una & compatible determinado\\
+son paralelas (misma pendiente, distinto corte) & ninguna & incompatible\\
+\rowcolor{filaClara}son la misma recta & infinitas & compatible indeterminado\\
+\end{tabular}
+\end{center}
+
+\begin{idea}{Elige el método por comodidad}
+Si una incógnita ya está despejada o tiene coeficiente $1$, usa \textbf{sustitución}. Si los coeficientes de una incógnita son iguales u opuestos, usa \textbf{reducción}. Ejemplo: en $\begin{cases}2x+y=5\\ x-y=1\end{cases}$ suma las ecuaciones: $3x=6\Rightarrow x=2$, y entonces $y=1$. Comprueba siempre el par en ambas.
+\end{idea}
+
+\microcheck{Si dos rectas tienen la misma pendiente pero distinto corte, ¿cuántas soluciones hay? En el sistema $x+y=4$, $x-y=2$, ¿qué método cancela $y$ de inmediato?}
+
+\subsection{Factorización}
+
+\base\quad Antes de usar fórmula general o simplificar fracciones, intenta reconocer si la expresión se puede factorizar.
+
+\definicion{Factorizar es escribir una expresión como producto de factores más simples. Es el proceso inverso del desarrollo o multiplicación algebraica.}
+
+\begin{idea}{Lectura práctica}
+Factorizar es desarmar una expresión para ver de qué piezas está hecha. Antes de elegir una fórmula, pregunta siempre: ``¿hay algo que todos los términos compartan?''. Sacar factor común es el primer intento casi obligatorio.
+\end{idea}
+
+\subsubsection{Métodos según lo que observas}
+
+El \textbf{primer intento} es siempre sacar \textbf{factor común}; después reconoce el patrón que corresponda.
+
+{\zebra\rowsholgados
+\begin{tabularx}{\linewidth}{@{}L{3.4cm} Y C@{}}
+\rowhead \thd{Método} & \thd{Se reconoce cuando\ldots} & \thd{Ejemplo}\\
+Factor común & todos los términos comparten un factor & $6x^3+9x^2=3x^2(2x+3)$\\
+Agrupación & hay 4 términos sin factor común total & $ax+ay+bx+by=(a+b)(x+y)$\\
+Diferencia de cuadrados & dos cuadrados que se restan & $x^2-9=(x+3)(x-3)$\\
+Trinomio cuadrado perfecto & 1.º y 3.º son cuadrados y el de en medio es su doble producto & $x^2+6x+9=(x+3)^2$\\
+Trinomio $x^2+px+q$ & dos números suman $p$ y multiplican $q$ & $x^2+5x+6=(x+2)(x+3)$\\
+Suma o resta de cubos & aparece $a^3\pm b^3$ & $x^3-8=(x-2)(x^2+2x+4)$\\
+\end{tabularx}}
+
+\begin{idea}{Estrategias rápidas}
+\textbf{Factor común:} saca el mayor número y las letras con el \emph{menor} exponente presentes en todos los términos: $12x^3y-8x^2=4x^2(3xy-2)$.\\[2pt]
+\textbf{Diferencia de cuadrados:} $A^2-B^2=(A+B)(A-B)$; identifica quién es $A$ y quién $B$ sacándoles raíz: $9x^2-25=(3x+5)(3x-5)$.\\[2pt]
+\textbf{Trinomio cuadrado perfecto:} comprueba que el término de en medio sea $2AB$; entonces $A^2\pm 2AB+B^2=(A\pm B)^2$: $4x^2+12x+9=(2x+3)^2$.
+\end{idea}
+\microcheck{¿Cuál es el primer intento para $15x^2-10x$? En $x^2-49$, ¿cuáles son los dos cuadrados que se están restando?}
+
+\subsection{Productos notables y factorizaciones asociadas}
+
+Cada identidad se lee en \textbf{dos sentidos}. La misma igualdad es un \emph{producto notable} cuando la usas para \textbf{desarrollar} (de izquierda a derecha) y una \emph{factorización} cuando la usas para \textbf{armar el producto} (de derecha a izquierda).
+
+\begin{center}\small\sffamily
+\textcolor{azul}{$\longrightarrow$ desarrollar (producto notable)}\qquad
+\textcolor{verde}{factorizar (de vuelta) $\longleftarrow$}
+\end{center}
+
+{\zebra\rowsholgados
+\begin{tabularx}{\linewidth}{@{}L{3.3cm} C L{3.4cm}@{}}
+\rowhead \thd{Producto notable} & \thd{Identidad (vale en ambos sentidos)} & \thd{Factorización}\\
+Binomio al cuadrado & $(a\pm b)^2=a^2\pm 2ab+b^2$ & Trinomio cuadrado perfecto\\
+Binomios conjugados & $(a+b)(a-b)=a^2-b^2$ & Diferencia de cuadrados\\
+Binomios con término común & $(x+a)(x+b)=x^2+(a+b)x+ab$ & Trinomio $x^2+px+q$\\
+Binomio al cubo & $(a\pm b)^3=a^3\pm 3a^2b+3ab^2\pm b^3$ & Cubo perfecto\\
+Producto que da suma de cubos & $(a+b)(a^2-ab+b^2)=a^3+b^3$ & Suma de cubos\\
+Producto que da diferencia de cubos & $(a-b)(a^2+ab+b^2)=a^3-b^3$ & Diferencia de cubos\\
+\end{tabularx}}
+
+\begin{idea}{Signos de los cubos: regla ``M-O-P''}
+Los signos siguen el patrón \textcolor{azul}{\textbf{M}ismo} $\to$ \textcolor{rojo}{\textbf{O}puesto} $\to$ \textcolor{verde}{\textbf{P}ositivo}:
+\[
+a^3\textcolor{azul}{+}b^3=(a\textcolor{azul}{+}b)(a^2\textcolor{rojo}{-}ab\textcolor{verde}{+}b^2),
+\]
+\[
+a^3\textcolor{azul}{-}b^3=(a\textcolor{azul}{-}b)(a^2\textcolor{rojo}{+}ab\textcolor{verde}{+}b^2).
+\]
+El primer paréntesis lleva el \textcolor{azul}{mismo} signo que el cubo; el segundo, el \textcolor{rojo}{opuesto}; y el último término siempre es \textcolor{verde}{$+$}. Ejemplo: $x^3-8=(x-2)(x^2+2x+4)$.
+\end{idea}
+
+\subsection{Binomio de Newton}
+
+\ampliacion\quad Útil para desarrollos de potencias altas; domina antes productos notables y binomios al cuadrado/cubo.
+
+Para desarrollar una potencia $(a+b)^n$ sin multiplicar $n$ veces:
+\[
+(a+b)^n=\sum_{k=0}^{n}\binom{n}{k}a^{\,n-k}b^{\,k},
+\qquad
+\binom{n}{k}=\frac{n!}{k!\,(n-k)!}.
+\]
+El número $\binom{n}{k}$ (``coeficiente binomial'') dice cuántos términos de cada tipo aparecen. Se leen directamente del \textbf{triángulo de Pascal}: cada número es la suma de los dos de arriba.
+
+\begin{center}
+\begin{tikzpicture}[pascal/.style={circle,draw=azulBorde,fill=azulSuave,minimum size=8.5mm,inner sep=0pt,font=\small\bfseries,text=azul!85!black}]
+\foreach \row [count=\r from 0] in {{1},{1,1},{1,2,1},{1,3,3,1},{1,4,6,4,1},{1,5,10,10,5,1}}{
+  \node[font=\footnotesize\sffamily,text=tinta!70] at ({-3.6},{-\r*0.98}) {$n=\r$};
+  \foreach \val [count=\c from 0] in \row {
+    \node[pascal] at ({(\c - \r/2)*1.02},{-\r*0.98}) {\val};
+  }
+}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-1mm}
+Al desarrollar $(a+b)^n$: hay \textbf{$n+1$ términos}; el exponente de $a$ \emph{baja} de $n$ a $0$ y el de $b$ \emph{sube} de $0$ a $n$; en cada término los exponentes suman $n$. Para $(a-b)^n$ los signos \textbf{se alternan} $+,-,+,-\ldots$
+
+\begin{idea}{Cómo armar un desarrollo}
+Toma el renglón de Pascal como coeficientes y escribe las potencias en orden. Para $(x+2)^3$, el renglón $n=3$ es $1,3,3,1$:
+\[
+(x+2)^3=1\,x^3+3\,x^2(2)+3\,x(2)^2+1\,(2)^3=x^3+6x^2+12x+8.
+\]
+\end{idea}
+
+\subsection{Fracciones algebraicas}
+
+\base\quad \condicion{anota desde el inicio los valores que hacen cero al denominador.}
+
+Una fracción algebraica $P(x)/Q(x)$ está definida solo donde $Q(x)\ne0$. Para simplificar, se factoriza numerador y denominador y se cancelan \textbf{factores}, no términos sumados.
+
+\[
+\frac{AB}{AC}=\frac{B}{C},\quad A\ne0;
+\qquad
+\frac{A+B}{A}\ne 1+B.
+\]
+
+\begin{idea}{Solo se cancelan factores completos}
+En $\frac{x(x+2)}{x(x-1)}$ sí se puede cancelar $x$, porque multiplica arriba y abajo. En $\frac{x+2}{x}$ no se puede cancelar la $x$: arriba está sumando, no multiplicando a todo el numerador. Anota desde el inicio los valores prohibidos del denominador.
+\end{idea}
+\microcheck{En $\dfrac{x^2-4}{x-2}$, ¿qué se puede factorizar antes de simplificar? ¿Qué valor sigue prohibido aunque se cancele un factor?}
+
+\subsection{Plano cartesiano}
+
+El plano cartesiano está formado por dos ejes perpendiculares:
+\begin{itemize}
+\item eje horizontal $x$ o de abscisas;
+\item eje vertical $y$ o de ordenadas;
+\item origen $(0,0)$;
+\item cuatro cuadrantes.
+\end{itemize}
+
+\subsection{Función, dominio, rango y raíces}
+
+\base\quad Toda función empieza por una pregunta: ``¿qué valores de entrada sí están permitidos?''
+
+\definicion{Una \textbf{función} $f:A\to B$ asigna a cada elemento $x$ del dominio $A$ exactamente un valor $f(x)$ en el codominio $B$.}
+
+\begin{itemize}
+\item \textbf{Dominio}: valores de entrada permitidos.
+\item \textbf{Rango} o imagen: valores que realmente produce la función.
+\item \textbf{Raíz}, cero o intersección con el eje $x$: valor $r$ tal que $f(r)=0$.
+\item \textbf{Intersección con el eje $y$}: $f(0)$, cuando $0$ pertenece al dominio.
+\end{itemize}
+
+\begin{idea}{Máquina de entradas y salidas}
+El dominio es la lista de entradas permitidas; el rango son las salidas que realmente aparecen. Una raíz es la entrada que produce salida $0$: por eso en la gráfica es el lugar donde la curva toca o cruza el eje $x$.
+\end{idea}
+
+Restricciones usuales del dominio:
+\begin{itemize}
+\item denominadores distintos de cero;
+\item radicandos de raíz par no negativos;
+\item argumentos de logaritmos positivos.
+\end{itemize}
+
+\subsection{Función lineal y función afín}
+
+En uso escolar suele llamarse función lineal a $f(x)=mx+b$; su gráfica es una \textbf{recta}. (Rigurosamente $f(x)=mx$ es lineal y $f(x)=mx+b$ es afín.) Los dos números de la fórmula se ven directamente en la gráfica:
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[grafica,width=.60\linewidth,height=6cm,
+  xmin=-1.6,xmax=3.6,ymin=-3.4,ymax=3.4,
+  xtick={1},ytick={-2},xticklabels={},yticklabels={},
+  xlabel={$x$},ylabel={$y$}]
+\addplot[azul,domain=-0.7:2.7]{2*x-2};
+% ordenada al origen
+\addplot[only marks,mark=*,rojo,mark size=1.6pt] coordinates {(0,-2)};
+\node[rojo,anchor=east,font=\small] at (axis cs:0,-2) {$(0,b)$};
+% raíz
+\addplot[only marks,mark=*,verde,mark size=1.6pt] coordinates {(1,0)};
+\node[verde,anchor=south west,font=\small] at (axis cs:1,0) {raíz $x=-\tfrac bm$};
+% triángulo de pendiente
+\draw[tinta,dashed] (axis cs:0,-2)--(axis cs:1,-2);
+\draw[tinta,dashed] (axis cs:1,-2)--(axis cs:1,0);
+\node[tinta,anchor=north,font=\footnotesize] at (axis cs:0.5,-2) {$+1$};
+\node[tinta,anchor=west,font=\footnotesize] at (axis cs:1,-1) {$+m$};
+\node[azul,anchor=south east,font=\small] at (axis cs:2.5,3){$y=mx+b$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Pendiente $m$} (inclinación): $m=\dfrac{\Delta y}{\Delta x}=\dfrac{y_2-y_1}{x_2-x_1}$. Por cada paso de $+1$ en $x$, la recta \emph{sube} $m$ (si $m<0$, baja).
+\item \textbf{Ordenada al origen $b$}: altura donde la recta cruza el eje $y$; es el punto $(0,b)$.
+\item \textbf{Raíz} (corte con el eje $x$): $x=-b/m$, cuando $m\ne0$.
+\item $m>0$ crece \quad$\bullet$\quad $m<0$ decrece \quad$\bullet$\quad $m=0$ recta horizontal.
+\end{itemize}
+
+\begin{idea}{Qué hace cada número en la gráfica}
+Mueve $b$ y la recta \emph{sube o baja} completa sin inclinarse (traslación vertical). Cambia $m$ y la recta \emph{gira} sobre su cruce con el eje $y$: más grande, más empinada; negativa, apunta hacia abajo. Una recta vertical ($x=k$) no es función y \textbf{no tiene pendiente definida}.
+\end{idea}
+
+\subsection{Función cuadrática}
+
+\base\quad Aprende a leer apertura, vértice, eje y raíces antes de memorizar métodos de resolución.
+
+\[
+f(x)=ax^2+bx+c,\qquad a\ne0.
+\]
+Su gráfica es una \textbf{parábola}. Cada coeficiente controla algo distinto:
+\begin{itemize}
+\item \textbf{$a$ — apertura}: el \emph{signo} dice hacia dónde abre (arriba si $a>0$, abajo si $a<0$); el \emph{tamaño} $|a|$, qué tan cerrada es ($|a|$ grande $\Rightarrow$ angosta).
+\item \textbf{$c$ — corte con $y$}: es la altura donde cruza el eje $y$, el punto $(0,c)$.
+\item \textbf{$b$ — junto con $a$ desplaza el vértice}: fija el eje de simetría en $x=-\tfrac{b}{2a}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[grafica,width=.60\linewidth,height=6.2cm,
+  xmin=-2.6,xmax=4.6,ymin=-5.4,ymax=4.2,
+  xtick={-1,1,3},ytick=\empty,xlabel={$x$},ylabel={$y$},
+  xticklabel style={font=\footnotesize,yshift=-2pt}]
+\addplot[azul,domain=-1.9:3.9,samples=60]{x^2-2*x-3};
+% eje de simetría
+\draw[verde,dashed] (axis cs:1,-4.6)--(axis cs:1,3.6);
+\node[verde,font=\footnotesize,anchor=south] at (axis cs:1,3.6){eje $x=-\tfrac{b}{2a}$};
+% vértice
+\addplot[only marks,mark=*,rojo,mark size=1.6pt] coordinates {(1,-4)};
+\node[rojo,anchor=west,font=\small] at (axis cs:1.1,-4){vértice $(h,k)$};
+% raíces
+\addplot[only marks,mark=*,azul,mark size=1.6pt] coordinates {(-1,0)(3,0)};
+\node[azul,anchor=south east,font=\footnotesize] at (axis cs:-1,0){$r_1$};
+\node[azul,anchor=south west,font=\footnotesize] at (axis cs:3,0){$r_2$};
+% corte con y
+\addplot[only marks,mark=*,tinta,mark size=1.6pt] coordinates {(0,-3)};
+\node[tinta,anchor=east,font=\footnotesize] at (axis cs:0,-3){$(0,c)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item Eje de simetría: $x=-\dfrac{b}{2a}$. \quad Vértice: $V\!\left(-\dfrac{b}{2a},\,f\!\left(-\dfrac{b}{2a}\right)\right)$, el punto más bajo ($a>0$) o más alto ($a<0$).
+\item Intersección con $y$: $(0,c)$. \quad Raíces: los cortes con el eje $x$ (soluciones de $ax^2+bx+c=0$).
+\item Discriminante: $\Delta=b^2-4ac$ (anticipa cuántos cortes con el eje $x$).
+\end{itemize}
+
+\begin{center}\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{10pt}
+\begin{tabular}{cll}
+\rowcolor{azul}\thd{Discriminante} & \thd{Raíces reales} & \thd{La parábola\ldots}\\
+\rowcolor{filaClara}$\Delta>0$ & dos distintas & corta el eje $x$ en dos puntos\\
+$\Delta=0$ & una doble & toca el eje $x$ en el vértice\\
+\rowcolor{filaClara}$\Delta<0$ & ninguna real & no toca el eje $x$\\
+\end{tabular}
+\end{center}
+
+\begin{idea}{Parábola: busca tres cosas primero}
+El signo de $a$ indica si abre como sonrisa ($a>0$) o como ceño ($a<0$); el vértice es su punto más bajo o más alto; las raíces, si existen, son los cortes con el eje $x$. El discriminante te avisa cuántos cortes reales habrá \emph{antes} de dibujar.
+\end{idea}
+
+\subsubsection{Tres formas de escribir la misma parábola}
+
+Cada forma pone a la vista un elemento distinto; se pasa de una a otra con álgebra.
+
+{\zebra\rowsholgados
+\begin{tabularx}{\linewidth}{@{}L{3.2cm} C Y@{}}
+\rowhead \thd{Forma} & \thd{Expresión} & \thd{Qué se lee de inmediato}\\
+General & $ax^2+bx+c$ & el corte con $y$ es $(0,c)$\\
+Factorizada & $a(x-r_1)(x-r_2)$ & las raíces $r_1,r_2$\\
+Vértice (canónica) & $a(x-h)^2+k$ & el vértice $(h,k)$, con $h=-\tfrac{b}{2a}$, $k=f(h)$\\
+\end{tabularx}}
+
+\subsection{Resolución de la ecuación cuadrática}
+
+Resolver $ax^2+bx+c=0$ es hallar sus raíces. Conviene mirar primero \emph{qué le falta} a la ecuación: los casos sencillos se resuelven sin la fórmula general.
+
+{\zebra\rowsholgados
+\begin{tabularx}{\linewidth}{@{}L{2.5cm} L{4.2cm} Y@{}}
+\rowhead \thd{Caso} & \thd{Cómo se resuelve} & \thd{En la gráfica}\\
+$c=0$ & $ax^2+bx=0\Rightarrow x(ax+b)=0$; raíces $x=0$ y $x=-\tfrac ba$ & la parábola pasa por el origen\\
+$b=0$ & $ax^2+c=0\Rightarrow x=\pm\sqrt{-\tfrac ca}$ (real solo si $-\tfrac ca\ge0$) & simétrica respecto al eje $y$; vértice sobre él\\
+$a=1$ (mónica) & si hay dos números $r,s$ que sumen $b$ y multipliquen $c$, factoriza $x^2+bx+c=(x+r)(x+s)$ & sus raíces son $-r,-s$\\
+general & fórmula general (abajo) & sirve siempre\\
+\end{tabularx}}
+
+Fórmula general (funciona en todos los casos):
+\[
+x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.
+\]
+Si las raíces son $r_1,r_2$, entonces $ax^2+bx+c=a(x-r_1)(x-r_2)$, y por las \textbf{relaciones de Vieta}:
+\[
+r_1+r_2=-\frac ba,\qquad r_1r_2=\frac ca.
+\]
+
+\begin{idea}{Qué método elegir}
+Si falta $c$, saca \emph{factor común} ($x$). Si falta $b$, \emph{despeja el cuadrado} ($x^2=\ldots$). Si $a=1$ y los números salen ``bonitos'', factoriza buscando dos que sumen $b$ y multipliquen $c$. Si nada de esto aplica, usa la fórmula general: nunca falla.
+\end{idea}
+\microcheck{En $f(x)=2(x-3)^2-5$, ¿qué dato lees sin desarrollar? En $x^2-9=0$, ¿qué método evita usar fórmula general?}
+
+\nota{Antes de aplicar la fórmula general, escribe $a$, $b$ y $c$ con su \textbf{signo} e iguala a cero. El discriminante entra completo en la raíz: $\sqrt{b^2-4ac}$.}
+
+\subsection{Desigualdades algebraicas}
+
+Una desigualdad compara expresiones mediante $<,>,\le,\ge$. Se conserva el sentido al sumar o restar la misma cantidad en ambos lados. Al multiplicar o dividir por un número negativo, el signo se invierte:
+\[
+a<b\Rightarrow -a>-b.
+\]
+
+En productos o cocientes, el método de intervalos consiste en:
+\begin{enumerate}
+\item llevar todo a un miembro;
+\item factorizar;
+\item encontrar puntos críticos: ceros y valores prohibidos;
+\item analizar el signo en cada intervalo;
+\item incluir o excluir extremos según la desigualdad y el dominio.
+\end{enumerate}
+
+Notación de solución: $x>2$ equivale a $(2,\infty)$; $x\ge2$ equivale a $[2,\infty)$. En una desigualdad racional, los valores que anulan el denominador nunca se incluyen, aunque aparezcan como extremos de intervalo.
+
+\subsection{Valor absoluto}
+
+\[
+|x|=\begin{cases}x,&x\ge0,\\-x,&x<0.\end{cases}
+\]
+Interpretación: $|x-a|$ es la distancia entre $x$ y $a$.
+
+Para $k>0$:
+\[
+|x|<k\iff -k<x<k,
+\]
+\[
+|x|>k\iff x<-k\ \text{o}\ x>k,
+\]
+\[
+|x|=k\iff x=\pm k.
+\]
+Propiedades:
+\[
+|ab|=|a||b|,\qquad \left|\frac ab\right|=\frac{|a|}{|b|},\qquad |a+b|\le |a|+|b|.
+\]
+
+\begin{idea}{Valor absoluto = distancia, nunca negativa}
+$|{-5}|=5$ porque $-5$ está a cinco unidades del cero. Por eso $|x-3|<2$ se lee ``$x$ está a menos de dos unidades de $3$'', es decir, $1<x<5$.
+\end{idea}
+
+%========================
+\section{Trigonometría}
+
+\subsection{Ángulo, vértice y lados}
+
+Un ángulo es la abertura formada por dos semirrectas con origen común. El origen común es el \textbf{vértice}; las semirrectas son sus \textbf{lados}. En posición estándar, el vértice está en el origen y el lado inicial sobre el eje $x$ positivo.
+
+Medidas:
+\[
+180^\circ=\pi\ \text{rad},\qquad
+\theta_{\rm rad}=\theta_{\rm deg}\frac{\pi}{180},\qquad
+\theta_{\rm deg}=\theta_{\rm rad}\frac{180}{\pi}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=Latex]
+\draw[->] (-.25,0)--(3,0) node[right] {lado inicial};
+\draw[->,azul,thick] (0,0)--(2.35,1.45) node[above] {lado terminal};
+\draw[azul,thick] (.8,0) arc (0:32:.8);
+\node[azul] at (1.05,.32) {$\theta$};
+\fill (0,0) circle (1.5pt) node[below left] {vértice};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Tipos de ángulos}
+
+\begin{center}
+{\zebra
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\rowhead \thd{Tipo} & \thd{Medida}\\
+Nulo & $0^\circ$\\
+Agudo & $0^\circ<\theta<90^\circ$\\
+Recto & $90^\circ$\\
+Obtuso & $90^\circ<\theta<180^\circ$\\
+Llano & $180^\circ$\\
+Cóncavo o reflejo & $180^\circ<\theta<360^\circ$\\
+Completo & $360^\circ$\\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+\subsection{Complementarios y suplementarios}
+
+Dos ángulos son \textbf{complementarios} si suman $90^\circ$ y \textbf{suplementarios} si suman $180^\circ$.
+
+Los ángulos opuestos por el vértice son iguales. Los ángulos adyacentes sobre una recta son suplementarios.
+
+\begin{idea}{Para recordar: complemento completa un ángulo recto; suplemento completa una recta}
+``C'' de complemento puede recordar una \emph{cuarta} parte de vuelta ($90^\circ$); suplemento completa la \emph{media} vuelta ($180^\circ$). Si conoces uno, al otro le falta $90^\circ$ o $180^\circ$.
+\end{idea}
+
+\subsection{Una transversal que corta dos paralelas}
+
+Cuando una recta (la \emph{transversal}) cruza dos rectas paralelas se forman \textbf{8 ángulos} con solo \textbf{dos medidas}: todos los agudos son iguales entre sí, todos los obtusos también, y un agudo con un obtuso suman $180^\circ$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Latex,font=\small,
+  ag/.style={verde,font=\footnotesize\bfseries},
+  ob/.style={azul,font=\footnotesize\bfseries}]
+% rectas paralelas
+\draw[azul!55,very thick] (-2.7,2)--(2.9,2) node[right,tinta]{$r$};
+\draw[azul!55,very thick] (-2.9,0)--(2.7,0) node[right,tinta]{$s$};
+% transversal por B(-0.8,0) y T(0.8,2)
+\draw[tinta,very thick] (-1.6,-1.0)--(1.6,3.0) node[right]{$t$};
+% marcas de paralelismo
+\draw[azul!70!black,thick] (-0.15,2)--(0.05,2.18);\draw[azul!70!black,thick] (0.05,2)--(0.25,2.18);
+\draw[azul!70!black,thick] (-1.15,0)--(-0.95,0.18);\draw[azul!70!black,thick] (-0.95,0)--(-0.75,0.18);
+% intersecciones
+\fill (0.8,2) circle (1.4pt); \fill (-0.8,0) circle (1.4pt);
+% ángulos numerados (verde=agudo, azul=obtuso)
+\node[ob] at (0.30,2.30){1}; \node[ag] at (1.24,2.24){2};
+\node[ag] at (0.34,1.70){3}; \node[ob] at (1.18,1.72){4};
+\node[ob] at (-1.30,0.30){5}; \node[ag] at (-0.34,0.30){6};
+\node[ag] at (-1.30,-0.30){7}; \node[ob] at (-0.28,-0.30){8};
+\end{tikzpicture}
+\end{center}
+\vspace{-1mm}
+{\footnotesize\color{tinta} Mismo color $=$ ángulos \emph{iguales}; distinto color $=$ \emph{suplementarios}.}
+
+\begin{itemize}
+\item \textbf{Correspondientes} (iguales): $\angle1{=}\angle5$, $\angle2{=}\angle6$, $\angle3{=}\angle7$, $\angle4{=}\angle8$.
+\item \textbf{Alternos internos} (iguales): $\angle3{=}\angle6$ y $\angle4{=}\angle5$.
+\item \textbf{Alternos externos} (iguales): $\angle1{=}\angle8$ y $\angle2{=}\angle7$.
+\item \textbf{Colaterales} (suplementarios): internos $\angle3{+}\angle5{=}180^\circ$; externos $\angle1{+}\angle7{=}180^\circ$.
+\end{itemize}
+
+\subsection{Triángulos congruentes y semejantes}
+
+Dos figuras son \textbf{congruentes} si tienen la misma forma y el mismo tamaño. Dos figuras son \textbf{semejantes} si tienen la misma forma, aunque su tamaño puede diferir; sus lados correspondientes son proporcionales.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Latex,font=\footnotesize,line width=1.1pt]
+\draw[rojo](0,0)--(1.6,0);\draw[verde](1.6,0)--(0.45,1.15);\draw[azul](0.45,1.15)--(0,0);
+\draw[rojo](2.2,0)--(3.8,0);\draw[verde](3.8,0)--(2.65,1.15);\draw[azul](2.65,1.15)--(2.2,0);
+\node[tinta] at (1.9,-0.55){\sffamily\footnotesize Congruentes: misma forma \emph{y} tamaño};
+\end{tikzpicture}
+\hspace{0.8cm}
+\begin{tikzpicture}[scale=0.95,>=Latex,font=\footnotesize,line width=1.1pt]
+\draw[rojo](0,0)--(1.1,0);\draw[verde](1.1,0)--(0.3,0.8);\draw[azul](0.3,0.8)--(0,0);
+\draw[tinta,line width=0.6pt](0.24,0)arc(0:69:0.24);
+\draw[rojo](1.8,0)--(3.45,0);\draw[verde](3.45,0)--(2.25,1.2);\draw[azul](2.25,1.2)--(1.8,0);
+\draw[tinta,line width=0.6pt](2.16,0)arc(0:69:0.36);
+\node[tinta] at (1.75,-0.55){\sffamily\footnotesize Semejantes: misma forma, otro tamaño};
+\end{tikzpicture}
+\end{center}
+\vspace{-1mm}
+{\footnotesize\color{tinta} Los lados del mismo color son \emph{correspondientes}: en congruentes miden igual; en semejantes cambian por el mismo factor y los ángulos no cambian.}
+
+\subsubsection{Criterios de congruencia}
+
+\begin{itemize}
+\item LLL: tres lados correspondientes iguales.
+\item LAL: dos lados y el ángulo comprendido iguales.
+\item ALA: dos ángulos y el lado comprendido iguales.
+\item AAL: dos ángulos y un lado correspondiente iguales.
+\item En triángulos rectángulos, hipotenusa-cateto.
+\end{itemize}
+
+\begin{idea}{Misma forma vs. misma copia}
+Congruentes significa que puedes superponer una figura sobre la otra: misma forma y mismo tamaño. Semejantes significa ``misma forma con zoom'': todos los lados cambian por el mismo factor y los ángulos correspondientes no cambian.
+\end{idea}
+
+\subsubsection{Criterios de semejanza}
+
+\begin{itemize}
+\item AA: dos ángulos correspondientes iguales.
+\item LAL proporcional: dos pares de lados proporcionales y ángulo comprendido igual.
+\item LLL proporcional: los tres pares de lados correspondientes proporcionales.
+\end{itemize}
+
+\subsection{Triángulo rectángulo y teorema de Pitágoras}
+
+Un triángulo rectángulo posee un ángulo de $90^\circ$. El lado opuesto es la hipotenusa $c$; los otros son catetos $a$ y $b$.
+\[
+a^2+b^2=c^2.
+\]
+Geométricamente: el área del cuadrado sobre la hipotenusa es igual a la \textbf{suma} de las áreas de los cuadrados sobre los catetos.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42,>=Latex,font=\footnotesize]
+\draw[verde,very thick,fill=verde!10] (0,0)--(4,0)--(4,-4)--(0,-4)--cycle;
+\node[verde] at (2,-2){$b^2$};
+\draw[rojo,very thick,fill=rojo!10] (0,0)--(0,3)--(-3,3)--(-3,0)--cycle;
+\node[rojo] at (-1.5,1.5){$a^2$};
+\draw[azul,very thick,fill=azul!8] (4,0)--(0,3)--(3,7)--(7,4)--cycle;
+\node[azul] at (3.5,3.5){$c^2$};
+\filldraw[tinta!15,draw=tinta,very thick] (0,0)--(4,0)--(0,3)--cycle;
+\draw[tinta] (0.55,0)--(0.55,0.55)--(0,0.55);
+\node[below,tinta] at (2,-0.05){$b$};
+\node[left,tinta] at (0,1.5){$a$};
+\node[tinta] at (2.4,1.9){$c$};
+\end{tikzpicture}
+\end{center}
+
+El recíproco también es válido: si los lados satisfacen esa igualdad, el triángulo es rectángulo. En todo triángulo la suma de los ángulos internos es $180^\circ$; en uno rectángulo, los dos ángulos agudos son complementarios.
+
+\subsection{Funciones trigonométricas en un triángulo rectángulo}
+
+\base\quad Primero domina seno, coseno y tangente; las otras tres razones son sus recíprocas.
+
+Respecto de un ángulo agudo $\theta$:
+\[
+\sin\theta=\frac{\text{cateto opuesto}}{\text{hipotenusa}},\qquad
+\cos\theta=\frac{\text{cateto adyacente}}{\text{hipotenusa}},
+\]
+\[
+\tan\theta=\frac{\text{cateto opuesto}}{\text{cateto adyacente}}.
+\]
+Las recíprocas son
+\[
+\csc\theta=\frac1{\sin\theta},\qquad
+\sec\theta=\frac1{\cos\theta},\qquad
+\cot\theta=\frac1{\tan\theta}.
+\]
+
+\begin{idea}{SOH--CAH--TOA}
+Seno = \textbf{O}puesto / \textbf{H}ipotenusa; coseno = \textbf{A}dyacente / \textbf{H}ipotenusa; tangente = \textbf{O}puesto / \textbf{A}dyacente. Primero señala el ángulo elegido: ``opuesto'' y ``adyacente'' cambian si cambias de ángulo; la hipotenusa nunca cambia y siempre queda frente a $90^\circ$.
+\end{idea}
+\microcheck{Respecto de un ángulo dado, ¿qué lado nunca cambia de nombre? Si conoces opuesto e hipotenusa, ¿qué razón usarías?}
+
+\subsection{Círculo unitario}
+
+\base\quad Es la herramienta central para extender trigonometría a cualquier ángulo, no solo a triángulos rectángulos.
+
+El círculo unitario tiene centro en el origen y radio 1:
+\[
+x^2+y^2=1.
+\]
+El punto determinado por un ángulo $\theta$ es
+\[
+P(\cos\theta,\sin\theta).
+\]
+Por tanto,
+\[
+\tan\theta=\frac{\sin\theta}{\cos\theta},\quad \cos\theta\ne0.
+\]
+
+Signos por cuadrante:
+\begin{center}
+\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{10pt}
+\begin{tabular}{cl}
+\rowcolor{azul}\thd{Cuadrante} & \thd{Funciones positivas}\\
+\rowcolor{filaClara}I & todas\\
+II & seno y cosecante\\
+\rowcolor{filaClara}III & tangente y cotangente\\
+IV & coseno y secante\\
+\end{tabular}
+\end{center}
+
+\begin{idea}{La brújula trigonométrica}
+En el círculo unitario, el punto tiene coordenadas $(\cos\theta,\sin\theta)$: primero $x$ (coseno), después $y$ (seno). Para los signos puedes recordar ``\textbf{T}odos, \textbf{S}eno, \textbf{T}angente, \textbf{C}oseno'' al recorrer los cuadrantes I, II, III y IV.
+\end{idea}
+
+\subsection{Ángulos notables}
+
+\begin{center}\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{9pt}
+\begin{tabular}{lccccc}
+\rowcolor{azul}\thd{$\theta$} & \thd{$0$} & \thd{$\pi/6$} & \thd{$\pi/4$} & \thd{$\pi/3$} & \thd{$\pi/2$}\\
+\rowcolor{azul!85!black}\thd{grados} & \thd{$0^\circ$} & \thd{$30^\circ$} & \thd{$45^\circ$} & \thd{$60^\circ$} & \thd{$90^\circ$}\\
+\rowcolor{filaClara}$\sin\theta$ & $0$ & $\tfrac12$ & $\tfrac{\sqrt2}{2}$ & $\tfrac{\sqrt3}{2}$ & $1$\\
+$\cos\theta$ & $1$ & $\tfrac{\sqrt3}{2}$ & $\tfrac{\sqrt2}{2}$ & $\tfrac12$ & $0$\\
+\rowcolor{filaClara}$\tan\theta$ & $0$ & $\tfrac{\sqrt3}{3}$ & $1$ & $\sqrt3$ & \textcolor{ambar}{no def.}\\
+\end{tabular}
+\end{center}
+
+Valores en otros cuadrantes se obtienen con el ángulo de referencia y el signo correspondiente.
+
+\begin{idea}{Los dos triángulos que generan la tabla}
+Casi todos los valores salen de estas dos figuras. En vez de memorizar radicales sueltos, dibuja el triángulo y divide cada lado entre la hipotenusa.
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\footnotesize,scale=1.1]
+\draw[azul,very thick] (0,0)--(2,0)--(2,2)--cycle;
+\draw[azul] (1.74,0) rectangle (2,0.26);
+\node[below] at (1,0){$1$};
+\node[right] at (2,1){$1$};
+\node[above left] at (1,1){$\sqrt2$};
+\node[azul,anchor=west] at (0.12,0.18){$45^\circ$};
+\node[azul,anchor=north] at (1.82,1.82){$45^\circ$};
+\node[below=6.5mm] at (1,0){\sffamily\small $45^\circ$–$45^\circ$–$90^\circ$};
+\end{tikzpicture}
+\hspace{1.4cm}
+\begin{tikzpicture}[>=Latex,font=\footnotesize,scale=1.1]
+\draw[verde,very thick] (0,0)--(1.732,0)--(0,1)--cycle;
+\draw[verde] (0,0) rectangle (0.24,0.24);
+\node[below] at (0.87,0){$\sqrt3$};
+\node[left] at (0,0.5){$1$};
+\node[above right] at (0.9,0.55){$2$};
+\node[verde,anchor=east] at (1.68,0.14){$30^\circ$};
+\node[verde,anchor=west] at (0.14,0.82){$60^\circ$};
+\node[below=6.5mm] at (0.6,0){\sffamily\small $30^\circ$–$60^\circ$–$90^\circ$};
+\end{tikzpicture}
+\end{center}
+Por ejemplo, del de $45^\circ$: $\sin45^\circ=\cos45^\circ=\dfrac{1}{\sqrt2}=\dfrac{\sqrt2}{2}$; y del de $30^\circ$: $\sin30^\circ=\dfrac{1}{2}$, $\cos30^\circ=\dfrac{\sqrt3}{2}$.
+\end{idea}
+
+\subsection{Leyes de senos y cosenos}
+
+\ampliacion\quad Consulta cuando el triángulo no es rectángulo. En problemas base, Pitágoras y SOH--CAH--TOA suelen bastar.
+
+Para un triángulo cualquiera, donde $a,b,c$ son los lados opuestos a $A,B,C$ respectivamente:
+\[
+\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C},
+\qquad
+c^2=a^2+b^2-2ab\cos C.
+\]
+La ley de senos conecta pares \emph{lado--ángulo opuesto}; la de cosenos generaliza Pitágoras y es útil cuando se conocen dos lados y el ángulo comprendido, o los tres lados.
+
+\subsection{Identidades trigonométricas}
+
+\base\quad Aprende primero recíprocas, cociente y pitagóricas; usa las demás para simplificar después.
+
+Una identidad es una igualdad verdadera para todos los valores donde ambos miembros estén definidos.
+
+\nota{Al verificar una identidad no se ``mueve'' un término cambiando signo como en una ecuación. Se transforma \textbf{un solo miembro} con identidades conocidas hasta obtener el otro, cuidando valores donde haya denominadores cero.}
+
+\subsubsection{Identidades básicas}
+
+\base\quad Estas tres son las que más se usan: conviene saberlas de memoria antes que cualquier otra.
+
+\begin{tcbraster}[raster columns=3,raster equal height=rows,raster column skip=3mm]
+\panelid{azul}{Recíprocas}{%
+$\csc\alpha=\dfrac{1}{\sin\alpha}$\\[5pt]
+$\sec\alpha=\dfrac{1}{\cos\alpha}$\\[5pt]
+$\cot\alpha=\dfrac{1}{\tan\alpha}$}
+\panelid{verde}{Cociente}{%
+$\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}$\\[7pt]
+$\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}$}
+\panelid{ambar}{Cofunciones}{%
+$\sin\!\left(\tfrac{\pi}{2}-\alpha\right)=\cos\alpha$\\[5pt]
+$\cos\!\left(\tfrac{\pi}{2}-\alpha\right)=\sin\alpha$\\[5pt]
+$\tan\!\left(\tfrac{\pi}{2}-\alpha\right)=\cot\alpha$}
+\end{tcbraster}
+
+\subsubsection{Panel de identidades}
+
+\ampliacion\quad Formulario técnico para transformar expresiones; no es necesario memorizarlo completo en una primera vuelta.
+
+\begin{tcbraster}[raster columns=2,raster equal height=rows,raster column skip=3mm,raster row skip=3mm]
+\panelid{azul}{Pitagóricas}{%
+$\sin^2\alpha+\cos^2\alpha=1$\\[3pt]
+$1+\tan^2\alpha=\sec^2\alpha$\\[3pt]
+$1+\cot^2\alpha=\csc^2\alpha$}
+\panelid{ambar}{Suma y resta de ángulos}{%
+$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$\\[3pt]
+$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$\\[3pt]
+$\tan(\alpha\pm\beta)=\dfrac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}$}
+\panelid{rojo}{Ángulo doble}{%
+$\sin2\alpha=2\sin\alpha\cos\alpha$\\[3pt]
+$\cos2\alpha=\cos^2\alpha-\sin^2\alpha$\\[3pt]
+$\tan2\alpha=\dfrac{2\tan\alpha}{1-\tan^2\alpha}$}
+\panelid{verde}{Ángulo mitad}{%
+$\sin\dfrac{\alpha}{2}=\pm\sqrt{\dfrac{1-\cos\alpha}{2}}$\\[5pt]
+$\cos\dfrac{\alpha}{2}=\pm\sqrt{\dfrac{1+\cos\alpha}{2}}$\\[5pt]
+$\tan\dfrac{\alpha}{2}=\pm\sqrt{\dfrac{1-\cos\alpha}{1+\cos\alpha}}$}
+\panelid{oro}{Reducción de potencias}{%
+$\sin^2\alpha=\dfrac{1-\cos2\alpha}{2}$\\[5pt]
+$\cos^2\alpha=\dfrac{1+\cos2\alpha}{2}$\\[5pt]
+$\tan^2\alpha=\dfrac{1-\cos2\alpha}{1+\cos2\alpha}$}
+\panelid{morado}{Ángulos opuestos (paridad)}{%
+$\sin(-\alpha)=-\sin\alpha$\\[3pt]
+$\cos(-\alpha)=\cos\alpha$\\[3pt]
+$\tan(-\alpha)=-\tan\alpha$}
+\panelid{violeta}{Sumas en productos}{%
+$\sin\alpha+\sin\beta=2\sin\dfrac{\alpha+\beta}{2}\cos\dfrac{\alpha-\beta}{2}$\\[5pt]
+$\cos\alpha+\cos\beta=2\cos\dfrac{\alpha+\beta}{2}\cos\dfrac{\alpha-\beta}{2}$}
+\panelid{cafe}{Productos en sumas}{%
+$2\sin\alpha\cos\beta=\sin(\alpha+\beta)+\sin(\alpha-\beta)$\\[3pt]
+$2\cos\alpha\cos\beta=\cos(\alpha+\beta)+\cos(\alpha-\beta)$\\[3pt]
+$2\sin\alpha\sin\beta=\cos(\alpha-\beta)-\cos(\alpha+\beta)$}
+\end{tcbraster}
+
+\subsubsection{Relaciones entre razones trigonométricas}
+
+\ampliacion\quad Tabla de consulta: úsala solo después de dominar las identidades pitagóricas y el signo por cuadrante.
+
+Cada casilla expresa la razón del \textbf{renglón} en términos de la razón de la \textbf{columna}. El signo $\pm$ se elige según el cuadrante del ángulo.
+
+\nota{\condicion{cada fórmula exige que sus denominadores no sean cero y que el radicando corresponda a un valor real.} El signo no se escoge al azar: lo determina el cuadrante o el contexto del problema.}
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\renewcommand{\arraystretch}{2.1}\setlength{\tabcolsep}{8pt}\arrayrulecolor{azul!25}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{azul}\thd{} & \thd{$\sin\alpha$} & \thd{$\cos\alpha$} & \thd{$\tan\alpha$} & \thd{$\csc\alpha$} & \thd{$\sec\alpha$} & \thd{$\cot\alpha$}\\ \hline
+\cellcolor{azul}\thd{$\sin\alpha$} & \cellcolor{filaClara}$\sin\alpha$ & $\pm\sqrt{1-\cos^2\alpha}$ & $\pm\dfrac{\tan\alpha}{\sqrt{1+\tan^2\alpha}}$ & $\dfrac{1}{\csc\alpha}$ & $\pm\dfrac{\sqrt{\sec^2\alpha-1}}{\sec\alpha}$ & $\pm\dfrac{1}{\sqrt{1+\cot^2\alpha}}$\\ \hline
+\cellcolor{azul}\thd{$\cos\alpha$} & $\pm\sqrt{1-\sin^2\alpha}$ & \cellcolor{filaClara}$\cos\alpha$ & $\pm\dfrac{1}{\sqrt{1+\tan^2\alpha}}$ & $\pm\dfrac{\sqrt{\csc^2\alpha-1}}{\csc\alpha}$ & $\dfrac{1}{\sec\alpha}$ & $\pm\dfrac{\cot\alpha}{\sqrt{1+\cot^2\alpha}}$\\ \hline
+\cellcolor{azul}\thd{$\tan\alpha$} & $\pm\dfrac{\sin\alpha}{\sqrt{1-\sin^2\alpha}}$ & $\pm\dfrac{\sqrt{1-\cos^2\alpha}}{\cos\alpha}$ & \cellcolor{filaClara}$\tan\alpha$ & $\pm\dfrac{1}{\sqrt{\csc^2\alpha-1}}$ & $\pm\sqrt{\sec^2\alpha-1}$ & $\dfrac{1}{\cot\alpha}$\\ \hline
+\cellcolor{azul}\thd{$\csc\alpha$} & $\dfrac{1}{\sin\alpha}$ & $\pm\dfrac{1}{\sqrt{1-\cos^2\alpha}}$ & $\pm\dfrac{\sqrt{1+\tan^2\alpha}}{\tan\alpha}$ & \cellcolor{filaClara}$\csc\alpha$ & $\pm\dfrac{\sec\alpha}{\sqrt{\sec^2\alpha-1}}$ & $\pm\sqrt{1+\cot^2\alpha}$\\ \hline
+\cellcolor{azul}\thd{$\sec\alpha$} & $\pm\dfrac{1}{\sqrt{1-\sin^2\alpha}}$ & $\dfrac{1}{\cos\alpha}$ & $\pm\sqrt{1+\tan^2\alpha}$ & $\pm\dfrac{\csc\alpha}{\sqrt{\csc^2\alpha-1}}$ & \cellcolor{filaClara}$\sec\alpha$ & $\pm\dfrac{\sqrt{1+\cot^2\alpha}}{\cot\alpha}$\\ \hline
+\cellcolor{azul}\thd{$\cot\alpha$} & $\pm\dfrac{\sqrt{1-\sin^2\alpha}}{\sin\alpha}$ & $\pm\dfrac{\cos\alpha}{\sqrt{1-\cos^2\alpha}}$ & $\dfrac{1}{\tan\alpha}$ & $\pm\sqrt{\csc^2\alpha-1}$ & $\pm\dfrac{1}{\sqrt{\sec^2\alpha-1}}$ & \cellcolor{filaClara}$\cot\alpha$\\ \hline
+\end{tabular}}
+\end{center}
+
+\subsection{Gráficas trigonométricas}
+
+Para $y=A\sin(Bx+C)+D$ o $y=A\cos(Bx+C)+D$:
+\begin{itemize}
+\item amplitud: $|A|$;
+\item periodo: $T=\dfrac{2\pi}{|B|}$;
+\item desplazamiento horizontal: $-C/B$;
+\item desplazamiento vertical: $D$;
+\item rango: $[D-|A|,D+|A|]$.
+\end{itemize}
+
+\begin{idea}{Traducción de la fórmula}
+En $A\sin(Bx+C)+D$, $A$ estira hacia arriba/abajo, $B$ aprieta o alarga horizontalmente, $C$ desplaza a los lados y $D$ sube o baja toda la gráfica. Lee primero la línea media $y=D$ y el periodo; luego marca puntos clave.
+\end{idea}
+
+Para $y=A\tan(Bx+C)+D$:
+\begin{itemize}
+\item periodo: $T=\dfrac{\pi}{|B|}$;
+\item no tiene amplitud;
+\item posee asíntotas verticales donde $Bx+C=\pi/2+k\pi$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.9\linewidth,height=5.2cm,axis lines=middle,
+  xmin=-6.6,xmax=6.6,ymin=-1.45,ymax=1.45,samples=200,
+  axis line style={lineaSuave!80!black,-{Latex[length=1.6mm]}},
+  tick style={lineaSuave!70!black},
+  xtick={-6.283,-3.142,3.142,6.283},xticklabels={$-2\pi$,$-\pi$,$\pi$,$2\pi$},
+  ytick={-1,1},
+  ymajorgrids,xmajorgrids,grid style={lineaSuave!45},
+  every axis plot/.append style={very thick,smooth},
+  label style={font=\small},tick label style={font=\footnotesize},
+  legend style={draw=lineaSuave,rounded corners=1pt,font=\small,
+    at={(0.5,-0.16)},anchor=north,legend columns=2,column sep=1.2em}]
+\addplot[azul,no marks] {sin(deg(x))};
+\addlegendentry{$\sin x$}
+\addplot[rojo,no marks,dashed] {cos(deg(x))};
+\addlegendentry{$\cos x$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+%========================
+\section{Geometría analítica}
+
+La geometría analítica traduce \textbf{figuras} en \textbf{ecuaciones} y de vuelta: cada elemento geométrico (pendiente, centro, foco, radio\ldots) aparece como un número en la ecuación. La rutina es siempre la misma: \emph{reconocer} la figura, \emph{leer} sus elementos en la ecuación y \emph{ubicarlos} en el plano.
+
+\subsection{Distancia, punto medio y división de un segmento}
+
+Todo parte de dos puntos $A(x_1,y_1)$ y $B(x_2,y_2)$:
+\begin{itemize}
+\item \textbf{Distancia} (de Pitágoras, con $\Delta x$ y $\Delta y$ como catetos):
+\[
+d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.
+\]
+\item \textbf{Punto medio} (promedio de las coordenadas):
+\[
+M\left(\frac{x_1+x_2}{2},\;\frac{y_1+y_2}{2}\right).
+\]
+\item \textbf{División en una razón dada}: el punto $P$ que parte el segmento de $A$ a $B$ en la razón $AP:PB=m:n$ es
+\[
+P\left(\frac{n\,x_1+m\,x_2}{m+n},\;\frac{n\,y_1+m\,y_2}{m+n}\right).
+\]
+El punto medio es el caso particular $m:n=1:1$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,font=\footnotesize,>=Latex,
+  decoration={brace,amplitude=4pt,mirror}]
+\draw[azul,very thick](0,0)--(5,0);
+\fill(0,0)circle(1.5pt)node[above]{$A$};
+\fill(5,0)circle(1.5pt)node[above]{$B$};
+\fill[rojo](2,0)circle(1.8pt)node[above]{$P$};
+\draw[decorate,verde,thick](0,-0.16)--(2,-0.16) node[midway,below=3pt]{$m$};
+\draw[decorate,ambar,thick](2,-0.16)--(5,-0.16) node[midway,below=3pt]{$n$};
+\node[tinta] at (2.5,-1.0){$AP:PB=m:n$};
+\end{tikzpicture}
+\end{center}
+
+\begin{idea}{Truco para la razón: multiplica en cruz}
+En la fórmula de división, cada extremo se multiplica por el número del \emph{otro} lado: $x_1$ va con $n$ y $x_2$ con $m$. Así $P$ ``pesa'' hacia el extremo cuyo trozo es mayor. Comprueba siempre con el punto medio ($m=n$).
+\end{idea}
+
+\subsection{Línea recta}
+
+Una recta queda fijada por su \textbf{inclinación} (pendiente $m$) y un punto. Según los datos que tengas conviene una forma distinta; todas describen la misma recta.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Latex,font=\footnotesize]
+\draw[ejes](-3.2,0)--(3.4,0)node[right]{$x$};
+\draw[ejes](0,-1.2)--(0,3)node[above]{$y$};
+\draw[azul,very thick,domain=-2.7:2.9]plot(\x,{0.5*\x+1});
+\fill[rojo](0,1)circle(1.3pt);\node[rojo,anchor=east]at(-0.1,1){$(0,b)$};
+\fill[tinta](-2,0)circle(1.3pt);\node[tinta,anchor=north east]at(-2,0){$(x_1,y_1)$};
+\fill[tinta](2,2)circle(1.3pt);\node[tinta,anchor=south west]at(2,2){$(x_2,y_2)$};
+\draw[verde,dashed](-2,0)--(2,0)node[midway,below]{$\Delta x$};
+\draw[verde,dashed](2,0)--(2,2)node[midway,right]{$\Delta y$};
+\node[azul,anchor=south east]at(2.9,2.45){$y=mx+b$};
+\end{tikzpicture}
+\end{center}
+
+{\zebra\rowsholgados
+\begin{tabularx}{\linewidth}{@{}L{3.9cm} C Y@{}}
+\rowhead \thd{Forma} & \thd{Ecuación} & \thd{Cuándo usarla}\\
+Pendiente-ordenada & $y=mx+b$ & conoces la pendiente $m$ y el corte $b$\\
+Punto-pendiente & $y-y_1=m(x-x_1)$ & conoces $m$ y un punto $(x_1,y_1)$\\
+Dos puntos & $(y-y_1)(x_2-x_1)=(x-x_1)(y_2-y_1)$ & conoces dos puntos\\
+General & $Ax+By+C=0$ & forma estándar; $(A,B)$ es un vector normal\\
+\end{tabularx}}
+
+Pendiente: $m=\dfrac{y_2-y_1}{x_2-x_1}=\dfrac{\Delta y}{\Delta x}$.
+\begin{itemize}
+\item \textbf{Paralelas}: misma pendiente, $m_1=m_2$.
+\item \textbf{Perpendiculares} (no verticales): $m_1m_2=-1$.
+\item \textbf{Vertical} $x=k$ (pendiente indefinida); \textbf{horizontal} $y=k$ (pendiente $0$).
+\end{itemize}
+
+Distancia de un punto $(x_0,y_0)$ a la recta $Ax+By+C=0$:
+\[
+d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}.
+\]
+
+\begin{idea}{Cómo se ve cada dato}
+La \textbf{pendiente} es la inclinación: sube $m$ por cada paso a la derecha (baja si $m<0$). La \textbf{ordenada $b$} es la altura de arranque sobre el eje $y$. En la forma general, el par $(A,B)$ apunta \emph{perpendicular} a la recta; por eso dos rectas con $(A,B)$ proporcionales son paralelas.
+\end{idea}
+
+\subsection{Circunferencia}
+
+Conjunto de puntos a distancia constante $r$ (el \textbf{radio}) de un \textbf{centro} $(h,k)$.
+
+\begin{minipage}{0.60\linewidth}
+\textbf{Canónica} (se leen centro y radio):
+\[
+(x-h)^2+(y-k)^2=r^2.
+\]
+\textbf{General} $x^2+y^2+Dx+Ey+F=0$. Completando cuadrados:
+\[
+h=-\tfrac D2,\quad k=-\tfrac E2,\quad r=\sqrt{h^2+k^2-F}.
+\]
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8,>=Latex,font=\footnotesize]
+\draw[ejes](-0.4,0)--(3.4,0)node[right]{$x$};
+\draw[ejes](0,-0.4)--(0,3.2)node[above]{$y$};
+\draw[azul,very thick](1.7,1.6)circle(1.2);
+\fill(1.7,1.6)circle(1.3pt)node[below left]{$(h,k)$};
+\draw[rojo,thick,-{Latex[length=1.4mm]}](1.7,1.6)--++(1.2,0);
+\node[rojo]at(2.5,1.82){$r$};
+\end{tikzpicture}
+\end{minipage}
+
+\nota{El radio existe solo si $h^2+k^2-F>0$. Si es $0$, la ecuación describe \emph{un solo punto}; si es negativo, \emph{ningún} punto real. La circunferencia es el caso particular de elipse con $a=b$.}
+
+\subsection{Parábola}
+
+Conjunto de puntos que están a la \textbf{misma distancia} de un punto fijo (el \textbf{foco}) y una recta fija (la \textbf{directriz}). El parámetro $p$ es la distancia del vértice al foco (igual a la del vértice a la directriz).
+
+\begin{minipage}{0.60\linewidth}
+{\zebra
+\begin{tabularx}{\linewidth}{@{}L{1.9cm} C C@{}}
+\rowhead \thd{Elemento} & \thd{Eje vertical} & \thd{Eje horizontal}\\
+Ecuación & $(x-h)^2=4p(y-k)$ & $(y-k)^2=4p(x-h)$\\
+Vértice & $(h,k)$ & $(h,k)$\\
+Foco & $(h,k+p)$ & $(h+p,k)$\\
+Directriz & $y=k-p$ & $x=h-p$\\
+Lado recto & $|4p|$ & $|4p|$\\
+\end{tabularx}}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8,>=Latex,font=\footnotesize]
+\draw[ejes](-2.2,0)--(2.2,0)node[right]{$x$};
+\draw[ejes](0,-0.9)--(0,3.1)node[above]{$y$};
+\draw[azul,very thick,domain=-1.62:1.62,samples=50]plot(\x,{\x*\x});
+\draw[verde,dashed](-2,-0.25)--(2,-0.25);\node[verde,anchor=north east]at(2,-0.25){directriz};
+\fill[rojo](0,0.25)circle(1.3pt)node[right]{foco};
+\fill(0,0)circle(1.3pt)node[below right]{vértice};
+\end{tikzpicture}
+\end{minipage}
+
+El \textbf{signo de $p$} marca hacia dónde abre (arriba/derecha si $p>0$). Si el vértice está en el origen, la ecuación se reduce a $x^2=4py$ o $y^2=4px$. A diferencia de la parábola del álgebra ($y=ax^2+bx+c$, siempre vertical), aquí puede abrir también hacia los lados.
+
+\subsection{Elipse}
+
+Conjunto de puntos cuya \textbf{suma} de distancias a dos focos es constante (igual a $2a$). Es un ``círculo estirado''.
+
+\begin{minipage}{0.58\linewidth}
+Centrada en $(h,k)$, con semiejes $a>b>0$:
+\[
+\underbrace{\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1}_{\text{eje mayor horizontal}},
+\]
+\[
+\underbrace{\frac{(x-h)^2}{b^2}+\frac{(y-k)^2}{a^2}=1}_{\text{eje mayor vertical}}.
+\]
+\[
+c^2=a^2-b^2,\qquad e=\frac ca,\quad 0<e<1.
+\]
+$a$: semieje mayor; $b$: semieje menor; $c$: centro a foco.
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.85,>=Latex,font=\footnotesize]
+\draw[ejes](-2.7,0)--(2.7,0)node[right]{$x$};
+\draw[ejes](0,-1.8)--(0,1.9)node[above]{$y$};
+\draw[azul,very thick](0,0)ellipse(2.2 and 1.4);
+\fill[rojo](1.7,0)circle(1.2pt)node[below]{$F_1$};
+\fill[rojo](-1.7,0)circle(1.2pt)node[below]{$F_2$};
+\draw[verde,thick](0,0)--(2.2,0)node[midway,above]{$a$};
+\draw[ambar,thick](0,0)--(0,1.4)node[midway,left]{$b$};
+\fill(0,0)circle(1pt);
+\end{tikzpicture}
+\end{minipage}
+
+\nota{$a$ \emph{no} es siempre ``el denominador de $x$'': el \textbf{mayor} denominador es $a^2$ y va bajo la variable del eje mayor. Si $a=b$, los focos se juntan en el centro ($c=0$, $e=0$) y la elipse es una \textbf{circunferencia}. Cuanto más cerca de $1$ está $e$, más ``achatada''.}
+
+\subsection{Hipérbola}
+
+Conjunto de puntos cuya \textbf{diferencia} (en valor absoluto) de distancias a dos focos es constante ($=2a$). Son dos ramas abiertas que se acercan a dos \textbf{asíntotas}.
+
+\begin{minipage}{0.58\linewidth}
+Centrada en $(h,k)$:
+\[
+\underbrace{\frac{(x-h)^2}{a^2}-\frac{(y-k)^2}{b^2}=1}_{\text{eje transversal horizontal}},
+\]
+\[
+\underbrace{\frac{(y-k)^2}{a^2}-\frac{(x-h)^2}{b^2}=1}_{\text{eje transversal vertical}}.
+\]
+\[
+c^2=a^2+b^2,\qquad e=\frac ca>1.
+\]
+Asíntotas: $y-k=\pm\dfrac ba(x-h)$ (horiz.) \ o \ $y-k=\pm\dfrac ab(x-h)$ (vert.).
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72,>=Latex,font=\footnotesize]
+\draw[ejes](-2.9,0)--(2.9,0)node[right]{$x$};
+\draw[ejes](0,-2.4)--(0,2.5)node[above]{$y$};
+\draw[lineaSuave!60!black,dashed](-2.4,-2.4)--(2.4,2.4);
+\draw[lineaSuave!60!black,dashed](-2.4,2.4)--(2.4,-2.4);
+\draw[azul,very thick,domain=-1.15:1.15,samples=40]plot({1.3*cosh(\x)},{1.3*sinh(\x)});
+\draw[azul,very thick,domain=-1.15:1.15,samples=40]plot({-1.3*cosh(\x)},{1.3*sinh(\x)});
+\fill(1.3,0)circle(1.3pt)node[below right]{$V$};
+\fill[rojo](1.84,0)circle(1.3pt)node[above right]{$F$};
+\fill[rojo](-1.84,0)circle(1.3pt);
+\end{tikzpicture}
+\end{minipage}
+
+\nota{Aquí manda el \textbf{término positivo}: la variable de ese término marca el eje transversal (y sus vértices). En la elipse los denominadores \emph{suman}; en la hipérbola se \emph{restan}, y ojo: $c^2=a^2+b^2$ (¡suma!, al revés que en la elipse). Si $a=b$ las asíntotas son $y=\pm x$ (hipérbola equilátera).}
+
+\subsection{Forma general de segundo grado y clasificación}
+
+\ampliacion\quad La clasificación por discriminante es una vista global; para resolver ejercicios de cónicas, la prioridad sigue siendo completar cuadrados.
+
+Todas las cónicas anteriores son casos de una misma ecuación de segundo grado:
+\[
+Ax^2+Bxy+Cy^2+Dx+Ey+F=0.
+\]
+El término $Bxy$ solo aparece si la cónica está \textbf{rotada}; en este nivel se trabaja con $B=0$, y entonces basta mirar $A$ y $C$ (los coeficientes de $x^2$ y $y^2$):
+
+\begin{center}\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{10pt}
+\begin{tabular}{cll}
+\rowcolor{azul}\thd{Coeficientes ($B=0$)} & \thd{Cónica} & \thd{Regla general ($B\ne0$)}\\
+\rowcolor{filaClara}falta $x^2$ o falta $y^2$ & parábola & $B^2-4AC=0$\\
+$A=C$ (mismo signo) & circunferencia & $B^2-4AC<0$\\
+\rowcolor{filaClara}$A,C$ mismo signo, $A\ne C$ & elipse & $B^2-4AC<0$\\
+$A,C$ signos contrarios & hipérbola & $B^2-4AC>0$\\
+\end{tabular}
+\end{center}
+
+\begin{idea}{Primer vistazo a una cónica}
+Cuenta y compara los cuadrados: \textbf{uno solo} $\Rightarrow$ parábola; \textbf{dos con el mismo signo} $\Rightarrow$ circunferencia o elipse; \textbf{dos con signos opuestos} $\Rightarrow$ hipérbola. Es una pista rápida, no un reemplazo de completar cuadrados.
+\end{idea}
+
+\subsection{Mapa de elementos de las cónicas}
+
+{\zebra
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.0cm}Y Y@{}}
+\rowhead \thd{Cónica} & \thd{Definición geométrica} & \thd{Dato que controla la forma}\\
+Circunferencia & Distancia constante al centro. & Radio $r$.\\
+Parábola & Misma distancia a foco y directriz. & Parámetro $p$: dirección y apertura.\\
+Elipse & Suma de distancias a focos constante. & $a$ (semieje mayor), $b$ (semieje menor), $c$ (centro a foco).\\
+Hipérbola & Diferencia absoluta de distancias a focos constante. & $a$ (semieje transversal), $b$ y asíntotas.\\
+\bottomrule
+\end{tabularx}}
+
+\nota{En elipse e hipérbola, $a$ no significa automáticamente ``denominador de $x$'': identifica primero la orientación. En la elipse, el mayor denominador es $a^2$; en la hipérbola, el término positivo marca el eje transversal.}
+
+\subsection{Completar cuadrados: herramienta central}
+
+\[
+x^2+Dx=\left(x+\frac D2\right)^2-\left(\frac D2\right)^2.
+\]
+Procedimiento para pasar de forma general a forma ordinaria:
+\begin{enumerate}
+\item agrupar términos en $x$ y en $y$;
+\item factorizar los coeficientes de $x^2$ o $y^2$ cuando no sean 1;
+\item completar cuadrados dentro de cada grupo;
+\item compensar en ambos miembros;
+\item reducir y dividir para obtener lado derecho igual a 1, cuando corresponda.
+\end{enumerate}
+
+\begin{idea}{El truco del ``mitad y cuadrado''}
+Para $x^2+Dx$, toma la mitad de $D$ y elévala al cuadrado: $x^2+Dx=(x+D/2)^2-(D/2)^2$. Ejemplo corto: $x^2+6x=(x+3)^2-9$. El $-9$ compensa exactamente lo que agregaste al formar el cuadrado perfecto.
+\end{idea}
+
+\subsection{Identificar y graficar una cónica, paso a paso}
+
+Cuando la ecuación viene en forma general, el objetivo es \textbf{llevarla a la canónica} para leer sus elementos:
+
+\begin{enumerate}
+\item \textbf{Clasifica} mirando $x^2$ y $y^2$ (tabla anterior): ¿parábola, circunferencia, elipse o hipérbola?
+\item \textbf{Agrupa} los términos en $x$ por un lado y los de $y$ por otro; pasa la constante al otro miembro.
+\item \textbf{Completa cuadrados} en cada grupo (compensando en ambos miembros).
+\item \textbf{Divide} para dejar el lado derecho en $1$ (elipse/hipérbola) o identifica $r^2$, $4p$, etc.
+\item \textbf{Lee los elementos} (centro, radio, focos, vértices\ldots) y ubícalos para graficar.
+\end{enumerate}
+
+\begin{idea}{Ejemplo breve: de general a canónica}
+$x^2+y^2-6x+4y-12=0$. Agrupo y completo cuadrados:
+\[
+(x^2-6x)+(y^2+4y)=12\ \Rightarrow\ (x-3)^2-9+(y+2)^2-4=12,
+\]
+\[
+(x-3)^2+(y+2)^2=25.
+\]
+Es una \textbf{circunferencia} de centro $(3,-2)$ y radio $r=5$.
+\end{idea}
+
+\microcheck{En $(x-4)^2+(y+1)^2=9$, ¿qué elemento lees primero: centro o radio? ¿Qué signo del interior cambia la coordenada del centro?}
+
+\subsection{Rasgos y casos particulares}
+
+\begin{center}
+{\zebra
+\begin{tabularx}{\linewidth}{@{}L{5.2cm} Y@{}}
+\rowhead \thd{Rasgo (con $B=0$)} & \thd{Qué indica}\\
+solo una variable al cuadrado & parábola\\
+$x^2$ y $y^2$: igual coeficiente y mismo signo & circunferencia\\
+$x^2$ y $y^2$: mismo signo, coeficientes distintos & elipse\\
+$x^2$ y $y^2$: signos contrarios & hipérbola\\
+tras completar cuadrados, lado derecho negativo & sin puntos reales (conjunto vacío)\\
+tras completar cuadrados, lado derecho cero & caso \emph{degenerado}: un punto, una recta o dos rectas\\
+\end{tabularx}}
+\end{center}
+
+\nota{Reconocer la clase no basta: revisa siempre los \textbf{casos degenerados}. Por ejemplo, $x^2+y^2=0$ es solo el punto $(0,0)$; $x^2-y^2=0$ son las dos rectas $y=\pm x$; y $x^2+y^2=-1$ no tiene solución real.}
+
+%========================
+\section{Cálculo diferencial e integral}
+
+\subsection{Conceptos mínimos}
+
+La derivada mide la razón de cambio instantánea y la pendiente de la recta tangente:
+\[
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h},
+\]
+cuando el límite existe.
+
+Una antiderivada de $f$ es una función $F$ tal que $F'=f$. La integral indefinida representa la familia de antiderivadas:
+\[
+\int f(x)\,dx=F(x)+C.
+\]
+El teorema fundamental del cálculo relaciona derivación e integración:
+\[
+\int_a^b f(x)\,dx=F(b)-F(a),\qquad F'=f.
+\]
+
+{\zebra
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.3cm}Y@{}}
+\rowhead \thd{Objeto} & \thd{Lectura geométrica o física}\\
+$f'(a)$ & Pendiente instantánea de la gráfica de $f$ en $x=a$; en movimiento, velocidad si $f$ es posición.\\
+$f''(a)$ & Cambio de la pendiente; ayuda a decidir concavidad y, en movimiento, aceleración.\\
+$\int_a^b f(x)\,dx$ & Área \emph{con signo} entre la gráfica y el eje $x$: lo que queda bajo el eje cuenta negativo.\\
+\bottomrule
+\end{tabularx}}
+
+\begin{idea}{Derivar e integrar como acciones opuestas}
+Derivar responde ``¿qué tan rápido cambia ahora?''; integrar acumula ``¿cuánto se juntó en total?''. Si posición $\to$ velocidad al derivar, entonces velocidad $\to$ cambio de posición al integrar.
+\end{idea}
+
+\subsection{Leyes de los límites}
+
+\ampliacion\quad Apoyo para comprender la derivada y preparar cálculo técnico; domina primero funciones y álgebra de fracciones.
+
+Muchos límites se calculan por \textbf{sustitución directa} cuando la función es continua en el punto. Si $\lim_{x\to a}f=L$ y $\lim_{x\to a}g=M$ (ambos finitos), valen estas leyes:
+
+{\zebra\rowsholgados
+\begin{tabularx}{\linewidth}{@{}L{5.6cm} C@{}}
+\rowhead \thd{Ley} & \thd{Expresión}\\
+Constante y variable & $\lim\limits_{x\to a}k=k$;\quad $\lim\limits_{x\to a}x=a$\\
+Suma o resta & $\lim (f\pm g)=L\pm M$\\
+Múltiplo constante & $\lim (c\,f)=c\,L$\\
+Producto & $\lim (f\,g)=L\,M$\\
+Cociente & $\lim \dfrac{f}{g}=\dfrac{L}{M}$, \ si $M\ne0$\\
+Potencia y raíz & $\lim f^{\,n}=L^{\,n}$;\quad $\lim \sqrt[n]{f}=\sqrt[n]{L}$ (si está definida)\\
+Composición (si $f$ es continua) & $\lim f(g(x))=f(M)$\\
+\end{tabularx}}
+
+\begin{idea}{Límites notables (los que hacen la diferencia)}
+Cuando la sustitución da una \emph{indeterminación}, estos resultados sacan del apuro:
+\[
+\lim_{x\to0}\frac{\sin x}{x}=1,\qquad
+\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12,\qquad
+\lim_{x\to\pm\infty}\left(1+\frac1x\right)^{x}=e.
+\]
+También: al dividir polinomios cuando $x\to\infty$, manda el término de mayor grado; y $\dfrac{k}{x}\to0$ cuando $x\to\infty$.
+\end{idea}
+
+\nota{\textbf{Formas indeterminadas}: $\dfrac00,\ \dfrac{\infty}{\infty},\ 0\cdot\infty,\ \infty-\infty,\ 1^{\infty},\ 0^{0},\ \infty^{0}$. No valen ``a lo bruto'': primero \emph{factoriza, racionaliza o simplifica}. Para $\tfrac00$ o $\tfrac{\infty}{\infty}$ puede usarse la \textbf{regla de L'Hôpital} cuando $f$ y $g$ son derivables cerca de $a$, $g'(x)\ne0$ y el límite de $f'/g'$ existe.}
+
+\subsection{Formulario básico de derivadas}
+
+\base\quad Prioridad: potencia, suma, producto, cociente y cadena; después exponenciales, logaritmos y trigonométricas.
+
+{\zebra\rowsholgados
+\begin{longtable}{@{}L{6.6cm}L{7.6cm}@{}}
+\rowhead \thd{Función o regla} & \thd{Derivada}\\
+\endhead
+Constante & $\dfrac{d}{dx}(c)=0$\\
+Potencia & $\dfrac{d}{dx}(x^n)=nx^{n-1}$\\
+Constante por función & $(cf)'=cf'$\\
+Suma o diferencia & $(f\pm g)'=f'\pm g'$\\
+Producto & $(fg)'=f'g+fg'$\\
+Cociente & $\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$\\
+Regla de la cadena & $\dfrac{d}{dx}f(g(x))=f'(g(x))g'(x)$\\
+Exponencial natural & $(e^x)'=e^x$\\
+Exponencial base $a$ ($a>0$, $a\ne1$) & $(a^x)'=a^x\ln a$\\
+Logaritmo natural & $(\ln|x|)'=1/x$\\
+Logaritmo base $a$ ($a>0$, $a\ne1$) & $(\log_a x)'=1/(x\ln a)$\\
+Seno & $(\sin x)'=\cos x$\\
+Coseno & $(\cos x)'=-\sin x$\\
+Tangente & $(\tan x)'=\sec^2x$\\
+Cotangente & $(\cot x)'=-\csc^2x$\\
+Secante & $(\sec x)'=\sec x\tan x$\\
+Cosecante & $(\csc x)'=-\csc x\cot x$\\
+Arcoseno & $(\arcsin x)'=1/\sqrt{1-x^2}$\\
+Arcocoseno & $(\arccos x)'=-1/\sqrt{1-x^2}$\\
+Arcotangente & $(\arctan x)'=1/(1+x^2)$\\
+\bottomrule
+\end{longtable}}
+
+Con composición $u=u(x)$:
+\[
+\frac{d}{dx}u^n=nu^{n-1}u',\qquad
+\frac{d}{dx}\sin u=\cos u\,u',
+\]
+\[
+\frac{d}{dx}e^u=e^u u',\qquad
+\frac{d}{dx}\ln|u|=\frac{u'}u.
+\]
+
+\begin{clave}{Orden para derivar}
+Simplifica solo si ayuda; reconoce suma, producto, cociente o composición; deriva la función exterior y multiplica por la derivada de la interior cuando haya composición. Revisa dominio: por ejemplo, $\ln u$ requiere $u>0$.
+\end{clave}
+
+\begin{idea}{Regla de la cadena: ``deriva la cáscara y luego el relleno''}
+En $(3x^2+1)^5$, la cáscara es algo elevado a $5$: resulta $5(3x^2+1)^4$. Como el relleno $3x^2+1$ también cambia, multiplica por su derivada $6x$. Así, el resultado es $30x(3x^2+1)^4$.
+\end{idea}
+
+\microcheck{En $(x^2-4)^7$, ¿cuál es la cáscara? ¿Cuál es el relleno cuya derivada todavía debe aparecer?}
+
+\subsection{Formulario básico de integrales}
+
+\base\quad La primera meta es reconocer la antiderivada de una potencia y comprobarla derivando.
+
+{\zebra\rowsholgados
+\begin{longtable}{@{}L{6.6cm}L{7.6cm}@{}}
+\rowhead \thd{Integrando} & \thd{Antiderivada}\\
+\endhead
+$k$ & $kx+C$\\
+$x^n$, $n\ne-1$ & $\dfrac{x^{n+1}}{n+1}+C$\\
+$1/x$ & $\ln|x|+C$\\
+$e^x$ & $e^x+C$\\
+$a^x$ & $\dfrac{a^x}{\ln a}+C$\\
+$\sin x$ & $-\cos x+C$\\
+$\cos x$ & $\sin x+C$\\
+$\sec^2x$ & $\tan x+C$\\
+$\csc^2x$ & $-\cot x+C$\\
+$\sec x\tan x$ & $\sec x+C$\\
+$\csc x\cot x$ & $-\csc x+C$\\
+$1/(1+x^2)$ & $\arctan x+C$\\
+$1/\sqrt{1-x^2}$ & $\arcsin x+C$\\
+$\tan x$ & $-\ln|\cos x|+C$\\
+$\cot x$ & $\ln|\sin x|+C$\\
+$\sec x$ & $\ln|\sec x+\tan x|+C$\\
+$\csc x$ & $-\ln|\csc x+\cot x|+C$\\
+\bottomrule
+\end{longtable}}
+
+Linealidad:
+\[
+\int (af(x)+bg(x))\,dx=a\int f(x)\,dx+b\int g(x)\,dx.
+\]
+Sustitución:
+\[
+\int f(g(x))g'(x)\,dx=\int f(u)\,du.
+\]
+Integración por partes:
+\[
+\int u\,dv=uv-\int v\,du.
+\]
+
+\begin{clave}{Orden para integrar}
+Primero separa sumas y constantes; después busca una derivada interna para sustitución. Usa integración por partes cuando aparezca un producto donde una parte se simplifica al derivarla. Al final, deriva tu resultado para comprobarlo.
+\end{clave}
+
+\begin{idea}{La potencia al integrar ``sube y divide''}
+Para $x^n$ con $n\ne-1$, aumenta el exponente a $n+1$ y divide entre ese nuevo exponente: $\int x^3\,dx=x^4/4+C$. La excepción $x^{-1}=1/x$ da $\ln|x|+C$. La $C$ recuerda que al derivar una constante desaparece.
+\end{idea}
+
+\microcheck{Sin integrar por completo, ¿qué exponente debería tener una antiderivada de $x^6$? ¿Qué excepción impide aplicar ``sube y divide'' a $1/x$?}
+
+\subsection{Advertencias de uso}
+
+\begin{itemize}
+\item La constante $C$ aparece en integrales indefinidas, no en una integral definida ya evaluada.
+\item No existe una regla general de ``integral del producto'' equivalente a la regla del producto de derivadas.
+\item La regla de la cadena suele aparecer de manera inversa en sustitución.
+\item Las fórmulas trigonométricas de cálculo suponen ángulos medidos en radianes.
+\item Antes de derivar o integrar conviene simplificar, factorizar o reescribir radicales como potencias.
+\end{itemize}
+
+%========================
+\section{Resumen de hábitos técnicos}
+
+\begin{enumerate}
+\item Declarar dominio y restricciones antes de cancelar, dividir o aplicar raíces.
+\item Conservar paréntesis durante sustituciones y reglas de signos.
+\item Distinguir igualdad, identidad, ecuación y desigualdad.
+\item Verificar resultados sustituyendo en la expresión original.
+\item En gráficas, localizar primero intersecciones, simetrías, extremos, asíntotas y dominio.
+\item En cónicas, completar cuadrados antes de intentar memorizar elementos aislados.
+\item En trigonometría, trabajar preferentemente con círculo unitario y ángulos de referencia.
+\item En cálculo, identificar la función exterior e interior antes de usar la regla de la cadena o sustitución.
+\end{enumerate}
+
+\begin{clave}{Antes de decir ``ya lo sé''}
+Hazte estas cinco preguntas sin mirar la guía: (1) ¿puedo explicar qué representa cada símbolo?; (2) ¿sé en qué condiciones se puede aplicar la fórmula?; (3) ¿puedo dibujar un esquema o una gráfica aproximada?; (4) ¿sé comprobar el resultado al sustituirlo?; (5) ¿puedo resolver un ejercicio parecido con números distintos? Si alguna respuesta es ``no'', la teoría ya está; falta práctica dirigida.
+\end{clave}
+
+\clearpage
+\subsection*{Ruta de estudio sugerida}
+\addcontentsline{toc}{subsection}{Ruta de estudio sugerida}
+
+No intentes memorizar el cuadernillo de principio a fin en una sola sesión. Sigue esta cadena; cada flecha indica un prerrequisito útil:
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\sffamily\small,
+  nodo/.style={draw=azulBorde,fill=azulSuave,rounded corners=1.5mm,minimum height=9mm,align=center,text width=3.55cm},
+  flecha/.style={-{Latex[length=1.5mm]},line width=.7pt,azul!75!black}]
+\node[nodo] (a) at (0,3.7) {\textbf{1. Aritmética}\\signos, fracciones, potencias, proporción};
+\node[nodo] (b) at (0,2.0) {\textbf{2. Álgebra}\\términos, ecuaciones, factorización};
+\node[nodo] (c) at (0,0.3) {\textbf{3. Funciones}\\recta, parábola, dominio y raíces};
+\node[nodo] (d) at (-4.5,-1.8) {\textbf{4. Trigonometría}\\triángulo rectángulo y círculo unitario};
+\node[nodo] (e) at (0,-1.8) {\textbf{5. Geometría analítica}\\recta, distancia y cónicas};
+\node[nodo] (f) at (4.5,-1.8) {\textbf{6. Cálculo}\\límites, derivadas e integrales};
+\draw[flecha] (a)--(b); \draw[flecha] (b)--(c);
+\draw[flecha] (c)--(d); \draw[flecha] (c)--(e); \draw[flecha] (c)--(f);
+\end{tikzpicture}
+\end{center}
+
+\begin{idea}{Cómo combinarlo con CONAMAT}
+Usa esta guía para recordar \emph{qué significa} una fórmula y \emph{cuándo} usarla. Después abre el libro en el mismo módulo y resuelve sus ejemplos y ejercicios graduados. Si una tabla marcada \ampliacion\ todavía no te sirve para resolver, déjala como consulta y vuelve a ella más adelante.
+\end{idea}
+
+\vfill
+\begin{center}
+\small Este cuadernillo está diseñado como apoyo teórico compacto. La comprensión se consolida mediante ejercicios graduados, interpretación gráfica y resolución de problemas.
+\end{center}
+
+\end{document}

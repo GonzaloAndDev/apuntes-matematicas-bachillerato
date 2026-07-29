@@ -1,0 +1,48 @@
+% Versión continua y recortable por subtemas.
+% Compilar desde la carpeta raíz del proyecto.
+\documentclass[10pt,letterpaper]{article}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\author{LFM. Gonzalo Andrade Estrella}
+
+% El contenido y el diseño base viven en el cuadernillo principal. Esta
+% envoltura evita duplicar contenido y garantiza que ambas versiones estén
+% siempre sincronizadas.
+\makeatletter
+\renewcommand{\documentclass}[2][]{}
+\makeatother
+
+% Estas instrucciones se ejecutan después del preámbulo del documento base,
+% por lo que respetan todos sus colores, fuentes, tablas y cajas didácticas.
+\AtBeginDocument{%
+  % Carta mide 21.59 cm: estas márgenes dan una caja de texto exacta de 17 cm.
+  \geometry{left=2.295cm,right=2.295cm,top=1.45cm,bottom=1.45cm,headheight=15pt,headsep=6mm,footskip=8mm}%
+  \newif\ifsubtemaabierto
+  \subtemaabiertofalse
+  % Un subtema completo nunca se parte entre dos páginas. Una minipágina
+  % mantiene unido todo el bloque y, si no cabe, LaTeX lo coloca completo
+  % en la siguiente página.
+  \pretocmd{\section}{\ifsubtemaabierto\end{minipage}\global\subtemaabiertofalse\fi}{}{}%
+  \pretocmd{\subsection}{%
+    \ifsubtemaabierto\end{minipage}\fi
+    \Needspace{12\baselineskip}%
+    \noindent\begin{minipage}{\linewidth}\global\subtemaabiertotrue
+  }{}{}%
+  % Las subsecciones internas también son límites naturales de recorte.
+  % El panel de identidades es la única excepción: contiene varias cajas de
+  % referencia independientes, que pueden pasar completas a la página siguiente
+  % una a una sin recortar ninguna de ellas.
+  \let\subsubseccionbase\subsubsection
+  \renewcommand{\subsubsection}[1]{%
+    \ifsubtemaabierto\end{minipage}\fi
+    \ifstrequal{#1}{Panel de identidades}{%
+      \Needspace{7\baselineskip}\subsubseccionbase{#1}\global\subtemaabiertofalse
+    }{%
+      \Needspace{9\baselineskip}\noindent\begin{minipage}{\linewidth}%
+      \global\subtemaabiertotrue\subsubseccionbase{#1}%
+    }%
+  }%
+  \AtEndDocument{\ifsubtemaabierto\end{minipage}\fi}%
+}
+
+\input{apuntes_matematicas_bachillerato.tex}
