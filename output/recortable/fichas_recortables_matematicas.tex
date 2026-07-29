@@ -50,6 +50,11 @@
     \IfBooleanTF{#1}{%
       \IfNoValueTF{#2}{\seccionbase*{#3}}{\seccionbase*[#2]{#3}}%
     }{%
+      % Un área principal es una nueva pieza de trabajo: empieza siempre en
+      % hoja nueva para que el título no quede aislado al final de un recorte.
+      % Si el bloque anterior ya provocó el salto, \pagetotal es cero: no
+      % forzamos una segunda página en blanco.
+      \ifdim\pagetotal>0pt\clearpage\fi
       \gdef\seccionactual{#3}\global\primerosubtematrue
       \IfNoValueTF{#2}{\seccionbase{#3}}{\seccionbase[#2]{#3}}%
     }%
