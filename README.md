@@ -13,12 +13,13 @@ LFM. Gonzalo Andrade Estrella
 
 ## Licencia
 
-Este material se distribuye bajo la licencia [Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+Este material se distribuye bajo la licencia [Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
 
-Puedes copiar, compartir, adaptar y mejorar el material, incluso para fines comerciales, siempre que:
+Puedes copiar, compartir, adaptar y mejorar el material para fines no comerciales, siempre que:
 
 1. des atribución adecuada al autor;
 2. enlaces o indiques la licencia; y
-3. distribuyas cualquier adaptación bajo la misma licencia CC BY-SA 4.0.
+3. distribuyas cualquier adaptación bajo la misma licencia CC BY-NC-SA 4.0.
 
-El texto legal completo está disponible en <https://creativecommons.org/licenses/by-sa/4.0/legalcode.es>.
+No se permite usar el material ni sus adaptaciones con fines comerciales.
+El texto legal completo está disponible en <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.es>.
